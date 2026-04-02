@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Химия и екология — 7. клас</title>
+<style>
+:root{
+  --blue:   #ea580c;
+  --blue-d: #c2410c;
+  --green:  #059669;
+  --amber:  #ca8a04;
+  --red:    #dc2626;
+  --purple: #7c3aed;
+  --teal:   #0891b2;
+  --bg:     #fff7ed;
+  --card:   #ffffff;
+  --text:   #431407;
+  --muted:  #78716c;
+  --border: #fed7aa;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;}
+
+header{background:linear-gradient(135deg,#ea580c 0%,#ca8a04 100%);color:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.25);}
+.h-inner{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:12px;}
+.h-icon{font-size:2em;}
+.h-title h1{font-size:1.35em;font-weight:700;}
+.h-title p{font-size:.82em;opacity:.85;}
+
+nav{background:rgba(0,0,0,.18);overflow-x:auto;}
+nav ul{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;list-style:none;gap:2px;white-space:nowrap;}
+nav a{display:block;padding:9px 13px;color:rgba(255,255,255,.82);text-decoration:none;font-size:.86em;border-radius:6px 6px 0 0;transition:all .2s;}
+nav a:hover{background:rgba(255,255,255,.18);color:#fff;}
+nav a.active{background:#fff;color:var(--blue);font-weight:700;}
+
+main{max-width:1200px;margin:0 auto;padding:28px 20px;}
+.section{display:none;}.section.active{display:block;}
+
+.card{background:var(--card);border-radius:14px;padding:24px;margin-bottom:22px;box-shadow:0 1px 4px rgba(0,0,0,.09);border:1px solid var(--border);}
+.card h2{font-size:1.35em;color:var(--blue);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border);}
+.card h3{font-size:1.05em;margin:16px 0 8px;}
+
+.box{padding:14px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:.95em;}
+.box-blue  {background:#fff7ed;border-left:4px solid var(--blue);}
+.box-green {background:#f0fdf4;border-left:4px solid var(--green);}
+.box-amber {background:#fefce8;border-left:4px solid var(--amber);}
+.box-red   {background:#fef2f2;border-left:4px solid var(--red);}
+.box-purple{background:#faf5ff;border-left:4px solid var(--purple);}
+
+.fml-card{background:#fff7ed;border:2px solid var(--blue);border-radius:10px;padding:13px 18px;margin:10px 0;text-align:center;}
+.fml-card .fml{font-size:1.15em;font-weight:700;color:#7c2d12;letter-spacing:.02em;}
+.fml-card .fml-label{font-size:.8em;color:var(--muted);margin-top:4px;}
+.fml-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0;}
+
+.ex{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:14px;margin:10px 0;}
+.step{counter-increment:steps;margin:5px 0;padding-left:22px;position:relative;font-size:.93em;}
+.step::before{content:counter(steps)'.';position:absolute;left:0;font-weight:700;color:var(--blue);}
+.steps{counter-reset:steps;}
+
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:.93em;}
+th{background:var(--blue);color:#fff;padding:11px 14px;text-align:left;}
+td{padding:9px 14px;border-bottom:1px solid var(--border);}
+tr:nth-child(even) td{background:#fff7ed;}
+tr:hover td{background:#ffedd5;}
+
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+
+.hero{background:linear-gradient(135deg,#ea580c,#ca8a04);color:#fff;border-radius:16px;padding:36px;margin-bottom:28px;text-align:center;}
+.hero h2{font-size:1.9em;margin-bottom:10px;}
+.hero p{font-size:1.05em;opacity:.92;max-width:600px;margin:0 auto 22px;}
+
+.tc{background:#fff;border-radius:12px;padding:20px;cursor:pointer;border:2px solid var(--border);transition:all .2s;text-align:center;}
+.tc:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 4px 14px rgba(234,88,12,.2);}
+.tc .ico{font-size:2.2em;margin-bottom:6px;}
+.tc h3{font-size:.95em;color:var(--blue);}
+.tc p{font-size:.8em;color:var(--muted);margin-top:4px;}
+
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;font-size:.93em;cursor:pointer;border:none;font-family:inherit;transition:all .2s;font-weight:600;}
+.btn-pri{background:var(--blue);color:#fff;}
+.btn-pri:hover{background:var(--blue-d);}
+.btn-whi{background:#fff;color:var(--blue);}
+.btn-whi:hover{background:#ffedd5;}
+
+.q-wrap{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:14px;}
+.q-wrap .q-text{font-size:1.02em;font-weight:600;margin-bottom:14px;}
+.q-sent{font-style:italic;font-size:1.05em;background:#fff7ed;padding:10px 14px;border-radius:6px;margin-bottom:14px;border-left:3px solid var(--amber);}
+.opts{display:grid;gap:7px;}
+.opt{background:#fff;border:2px solid var(--border);border-radius:8px;padding:9px 14px;cursor:pointer;text-align:left;font-size:.93em;transition:all .2s;font-family:inherit;}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#fff7ed;}
+.opt.correct{background:#f0fdf4;border-color:var(--green);color:#166534;}
+.opt.wrong{background:#fef2f2;border-color:var(--red);color:#991b1b;}
+.fb{margin-top:10px;padding:9px 13px;border-radius:6px;font-size:.88em;display:none;}
+.fb.show{display:block;}
+.fb-ok{background:#f0fdf4;color:#166534;border:1px solid #86efac;}
+.fb-err{background:#fef2f2;color:#991b1b;border:1px solid #fca5a5;}
+.fb-info{background:#fff7ed;color:#7c2d12;border:1px solid #fdba74;}
+
+.prog-bar{background:var(--border);border-radius:99px;height:8px;overflow:hidden;margin:10px 0;}
+.prog-fill{background:var(--green);height:100%;transition:width .5s;}
+.score-box{text-align:center;padding:28px;background:linear-gradient(135deg,#ea580c,#ca8a04);color:#fff;border-radius:14px;margin-top:22px;}
+.score-num{font-size:3em;font-weight:700;}
+
+/* Periodic table mini snippet */
+.pt-cell{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:52px;border-radius:6px;border:1.5px solid;font-size:.72em;margin:2px;cursor:default;}
+.pt-cell .sym{font-size:1.2em;font-weight:700;}
+.pt-cell .num{font-size:.7em;opacity:.7;}
+
+ul.rl,ol.rl{padding-left:22px;}
+ul.rl li,ol.rl li{margin-bottom:7px;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-thumb{background:#fdba74;border-radius:3px;}
+@media(max-width:680px){main{padding:12px;}.hero{padding:22px;}.hero h2{font-size:1.4em;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-inner">
+    <a href="index.html" style="color:rgba(255,255,255,.75);text-decoration:none;font-size:.85em;white-space:nowrap;padding:6px 12px;border:1px solid rgba(255,255,255,.35);border-radius:6px;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='transparent'">← Начало</a>
+    <div class="h-icon">🧪</div>
+    <div class="h-title">
+      <h1>Химия и опазване на околната среда — 7. клас</h1>
+      <p>Формули · Валентност · Реакции · Метали · Киселини · Природа</p>
+    </div>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#" class="active" onclick="nav('home',this)">🏠 Начало</a></li>
+      <li><a href="#" onclick="nav('formuli',this)">🔤 Формули</a></li>
+      <li><a href="#" onclick="nav('valentnost',this)">⚗️ Валентност</a></li>
+      <li><a href="#" onclick="nav('reakcii',this)">🔄 Реакции</a></li>
+      <li><a href="#" onclick="nav('metali',this)">🧱 Метали</a></li>
+      <li><a href="#" onclick="nav('kiselini',this)">💧 Киселини</a></li>
+      <li><a href="#" onclick="nav('ekologia',this)">🌍 Екология</a></li>
+      <li><a href="#" onclick="nav('test',this)">📝 Тест</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<!-- ══ НАЧАЛО ══ -->
+<section id="home" class="section active">
+  <div class="hero">
+    <h2>Химия — разбери я! 🧪</h2>
+    <p>От атоми до реакции, от метали до киселини — всичко, което трябва да знаеш за 7. клас, наредено ясно и интерактивно.</p>
+    <button class="btn btn-whi" onclick="nav('test',null);highlightNav('test')">Направи тест →</button>
+  </div>
+
+  <div class="card">
+    <h2>📋 Ключови формули</h2>
+    <div class="fml-grid">
+      <div class="fml-card"><div class="fml">Mr = Σ (Ar · n)</div><div class="fml-label">Относителна молекулна маса</div></div>
+      <div class="fml-card"><div class="fml">ω = m<sub>раз</sub> / m<sub>р-р</sub> · 100%</div><div class="fml-label">Масова дялност (%) на разтвор</div></div>
+      <div class="fml-card"><div class="fml">Киселина + Основа → Сол + H₂O</div><div class="fml-label">Реакция на неутрализация</div></div>
+    </div>
+    <h3 style="margin-top:14px;color:var(--amber);">Важни Ar стойности (от периодичната таблица):</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;">
+      <div class="pt-cell" style="background:#fff7ed;border-color:#fdba74;"><span class="sym">H</span><span>Ar = 1</span></div>
+      <div class="pt-cell" style="background:#f0fdf4;border-color:#86efac;"><span class="sym">C</span><span>Ar = 12</span></div>
+      <div class="pt-cell" style="background:#eff6ff;border-color:#93c5fd;"><span class="sym">N</span><span>Ar = 14</span></div>
+      <div class="pt-cell" style="background:#fef2f2;border-color:#fca5a5;"><span class="sym">O</span><span>Ar = 16</span></div>
+      <div class="pt-cell" style="background:#faf5ff;border-color:#d8b4fe;"><span class="sym">Na</span><span>Ar = 23</span></div>
+      <div class="pt-cell" style="background:#fff7ed;border-color:#fdba74;"><span class="sym">Mg</span><span>Ar = 24</span></div>
+      <div class="pt-cell" style="background:#f0fdf4;border-color:#86efac;"><span class="sym">Al</span><span>Ar = 27</span></div>
+      <div class="pt-cell" style="background:#eff6ff;border-color:#93c5fd;"><span class="sym">S</span><span>Ar = 32</span></div>
+      <div class="pt-cell" style="background:#fef2f2;border-color:#fca5a5;"><span class="sym">Cl</span><span>Ar = 35.5</span></div>
+      <div class="pt-cell" style="background:#faf5ff;border-color:#d8b4fe;"><span class="sym">K</span><span>Ar = 39</span></div>
+      <div class="pt-cell" style="background:#fff7ed;border-color:#fdba74;"><span class="sym">Ca</span><span>Ar = 40</span></div>
+      <div class="pt-cell" style="background:#f0fdf4;border-color:#86efac;"><span class="sym">Fe</span><span>Ar = 56</span></div>
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="tc" onclick="nav('formuli',null);highlightNav('formuli')"><div class="ico">🔤</div><h3>Химични формули</h3><p>Ar, Mr, четене на формули</p></div>
+    <div class="tc" onclick="nav('valentnost',null);highlightNav('valentnost')"><div class="ico">⚗️</div><h3>Валентност</h3><p>Съставяне на формули с НОК</p></div>
+    <div class="tc" onclick="nav('reakcii',null);highlightNav('reakcii')"><div class="ico">🔄</div><h3>Химични реакции</h3><p>Видове реакции, изравняване</p></div>
+    <div class="tc" onclick="nav('metali',null);highlightNav('metali')"><div class="ico">🧱</div><h3>Метали и неметали</h3><p>Алкални метали, халогени</p></div>
+    <div class="tc" onclick="nav('kiselini',null);highlightNav('kiselini')"><div class="ico">💧</div><h3>Киселини и основи</h3><p>pH, неутрализация</p></div>
+    <div class="tc" onclick="nav('ekologia',null);highlightNav('ekologia')"><div class="ico">🌍</div><h3>Разтвори и екология</h3><p>Масова дялност, замърсяване</p></div>
+  </div>
+
+  <div class="card" style="margin-top:22px;">
+    <h2>⚠️ Най-честите грешки</h2>
+    <div class="g2">
+      <div class="box box-amber"><strong>Не сменяй индексите при изравняване!</strong><br><br>При изравняване на уравнения се поставят <strong>коефициенти</strong> пред формулите, НЕ се променят индексите в самите формули.</div>
+      <div class="box box-amber"><strong>Mr = сбор с множители</strong><br><br>Mr(H₂O) = 2·Ar(H) + 1·Ar(O) = 2·1 + 16 = 18, НЕ = 1+16 = 17!</div>
+      <div class="box box-amber"><strong>НОК метод при валентност</strong><br><br>Al(III) + O(II): НОК(3,2)=6 → Al: 6/3=<strong>2</strong>, O: 6/2=<strong>3</strong> → Al₂O₃</div>
+      <div class="box box-amber"><strong>pH скалата</strong><br><br>pH &lt; 7 = киселинен разтвор · pH = 7 = неутрален · pH &gt; 7 = алкален (основен)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ХИМИЧНИ ФОРМУЛИ ══ -->
+<section id="formuli" class="section">
+  <div class="card">
+    <h2>🔤 Химични знаци и формули</h2>
+    <div class="box box-blue">
+      <strong>Химичният знак</strong> е 1-2 буквено означение на елемент (H, O, Na, Fe...). <strong>Химичната формула</strong> показва от кои и колко атома е съставено веществото.
+    </div>
+    <div class="g2" style="margin-top:14px;">
+      <div>
+        <h3>Как да четем формула:</h3>
+        <div class="ex">
+          <strong>H₂O</strong> — вода<br>
+          → 2 атома водород (H) + 1 атом кислород (O)<br><br>
+          <strong>H₂SO₄</strong> — сярна киселина<br>
+          → 2 H + 1 S + 4 O<br><br>
+          <strong>Al₂O₃</strong> — алуминиев оксид<br>
+          → 2 Al + 3 O
+        </div>
+      </div>
+      <div>
+        <h3>Качествен и количествен състав:</h3>
+        <div class="ex">
+          <strong>Качествен</strong> — кои елементи са включени<br>
+          H₂O: водород и кислород<br><br>
+          <strong>Количествен</strong> — колко атома от всеки<br>
+          H₂O: 2 H и 1 O (индексът след символа)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚖️ Относителна атомна и молекулна маса</h2>
+    <div class="g2">
+      <div>
+        <div class="fml-card"><div class="fml">Ar</div><div class="fml-label">Относителна атомна маса — взима се от периодичната таблица</div></div>
+        <div class="box box-amber">
+          Ar не е маса в кг — то е безразмерно число (сравнително). Ar(H) = 1, Ar(O) = 16, Ar(Fe) = 56
+        </div>
+      </div>
+      <div>
+        <div class="fml-card"><div class="fml">Mr = Σ (Ar · n)</div><div class="fml-label">Сума от (атомна маса × брой атоми)</div></div>
+        <div class="ex">
+          <strong>Mr(H₂O):</strong><br>
+          = 2·Ar(H) + 1·Ar(O)<br>
+          = 2·1 + 16 = <strong>18</strong><br><br>
+          <strong>Mr(CO₂):</strong><br>
+          = 1·12 + 2·16 = <strong>44</strong><br><br>
+          <strong>Mr(H₂SO₄):</strong><br>
+          = 2·1 + 32 + 4·16 = 2+32+64 = <strong>98</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Химични формули</h2>
+    <div id="form-quiz"></div>
+    <button class="btn btn-pri" onclick="initFormQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══ ВАЛЕНТНОСТ ══ -->
+<section id="valentnost" class="section">
+  <div class="card">
+    <h2>⚗️ Валентност</h2>
+    <div class="box box-blue">
+      <strong>Валентността</strong> е броят на водородни атоми, с които даден атом може да се свърже. Означава се с римски цифри: I, II, III...
+    </div>
+    <div class="g2" style="margin-top:14px;">
+      <div>
+        <h3>Постоянна валентност (запомни!):</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Елемент</th><th>Валентност</th></tr>
+            <tr><td>H, Na, K, Cl, F, I, Br</td><td>I</td></tr>
+            <tr><td>O, Ca, Mg, Ba, Zn</td><td>II</td></tr>
+            <tr><td>Al, B</td><td>III</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>Променлива валентност:</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Елемент</th><th>Валентности</th></tr>
+            <tr><td>Fe (желязо)</td><td>II или III</td></tr>
+            <tr><td>Cu (мед)</td><td>I или II</td></tr>
+            <tr><td>S (сяра)</td><td>II, IV или VI</td></tr>
+            <tr><td>N (азот)</td><td>I, II, III, IV или V</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📐 НОК метод — Съставяне на формули</h2>
+    <div class="box box-green">
+      <strong>Алгоритъм:</strong>
+      <ol class="rl" style="margin-top:6px;">
+        <li>Напиши символите (металът пръв)</li>
+        <li>Запиши валентностите над символите</li>
+        <li>Намери <strong>НОК</strong> на двете валентности</li>
+        <li>Раздели НОК на всяка валентност — получаваш индекса</li>
+      </ol>
+    </div>
+    <div class="g2" style="margin-top:14px;">
+      <div class="ex">
+        <strong>Al₂O₃ — как се получава:</strong><br><br>
+        Al(III) O(II)<br>
+        НОК(3, 2) = 6<br>
+        Al: 6 ÷ 3 = <strong>2</strong> → Al₂<br>
+        O: 6 ÷ 2 = <strong>3</strong> → O₃<br>
+        → <strong>Al₂O₃</strong> ✓
+      </div>
+      <div class="ex">
+        <strong>FeCl₃ (Fe с валентност III):</strong><br><br>
+        Fe(III) Cl(I)<br>
+        НОК(3, 1) = 3<br>
+        Fe: 3 ÷ 3 = <strong>1</strong> → Fe<br>
+        Cl: 3 ÷ 1 = <strong>3</strong> → Cl₃<br>
+        → <strong>FeCl₃</strong> ✓
+      </div>
+      <div class="ex">
+        <strong>Na₂O — натриев оксид:</strong><br><br>
+        Na(I) O(II)<br>
+        НОК(1, 2) = 2<br>
+        Na: 2 ÷ 1 = <strong>2</strong> → Na₂<br>
+        O: 2 ÷ 2 = <strong>1</strong> → O<br>
+        → <strong>Na₂O</strong> ✓
+      </div>
+      <div class="ex">
+        <strong>CaCl₂ — калциев хлорид:</strong><br><br>
+        Ca(II) Cl(I)<br>
+        НОК(2, 1) = 2<br>
+        Ca: 2 ÷ 2 = <strong>1</strong> → Ca<br>
+        Cl: 2 ÷ 1 = <strong>2</strong> → Cl₂<br>
+        → <strong>CaCl₂</strong> ✓
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Валентност</h2>
+    <div id="val-quiz"></div>
+    <button class="btn btn-pri" onclick="initValQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══ РЕАКЦИИ ══ -->
+<section id="reakcii" class="section">
+  <div class="card">
+    <h2>🔄 Видове химични реакции</h2>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Вид</th><th>Схема</th><th>Пример</th></tr>
+        <tr>
+          <td><strong style="color:var(--green);">Синтез (Съединение)</strong></td>
+          <td>A + B → AB</td>
+          <td>2Na + Cl₂ → 2NaCl</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--red);">Разложение</strong></td>
+          <td>AB → A + B</td>
+          <td>2H₂O → 2H₂↑ + O₂↑</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--purple);">Замяна</strong></td>
+          <td>A + BC → AC + B</td>
+          <td>Zn + 2HCl → ZnCl₂ + H₂↑</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--blue);">Неутрализация</strong></td>
+          <td>Киселина + Основа → Сол + H₂O</td>
+          <td>HCl + NaOH → NaCl + H₂O</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚖️ Закон за запазване на масата + Изравняване</h2>
+    <div class="box box-blue">
+      <strong>Закон за запазване на масата:</strong> При химична реакция масата на изходните вещества е равна на масата на получените. Броят атоми от всеки елемент е еднакъв вляво и вдясно.
+    </div>
+    <div class="box box-red">
+      <strong>Правило:</strong> Изравнявай чрез промяна на <strong>коефициентите</strong> (числата пред формулите), а НЕ на <strong>индексите</strong> (числата вътре в формулите)!
+    </div>
+    <h3>Как се изравнява — стъпка по стъпка:</h3>
+    <div class="ex">
+      <strong>Изравни: H₂ + O₂ → H₂O</strong><br><br>
+      <div class="steps">
+        <div class="step">Бройм атомите: ляво H=2, O=2; дясно H=2, O=1 — кислородът не е изравнен</div>
+        <div class="step">Слагаме коефициент 2 пред H₂O: H₂ + O₂ → <strong>2</strong>H₂O</div>
+        <div class="step">Сега: ляво H=2, O=2; дясно H=4, O=2 — водородът не е изравнен</div>
+        <div class="step">Слагаме 2 пред H₂: <strong>2</strong>H₂ + O₂ → 2H₂O</div>
+        <div class="step">Проверка: ляво 4H + 2O = дясно 4H + 2O ✅</div>
+      </div>
+    </div>
+    <div class="g2" style="margin-top:10px;">
+      <div class="ex">
+        <strong>2Na + Cl₂ → 2NaCl</strong><br>
+        Ляво: 2 Na, 2 Cl<br>
+        Дясно: 2 Na, 2 Cl ✅
+      </div>
+      <div class="ex">
+        <strong>Zn + 2HCl → ZnCl₂ + H₂</strong><br>
+        Ляво: 1 Zn, 2 H, 2 Cl<br>
+        Дясно: 1 Zn, 2 Cl, 2 H ✅
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Химични реакции</h2>
+    <div id="reac-quiz"></div>
+    <button class="btn btn-pri" onclick="initReacQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══ МЕТАЛИ ══ -->
+<section id="metali" class="section">
+  <div class="card">
+    <h2>🧱 Алкални метали (I А група)</h2>
+    <div class="box box-blue">
+      Алкалните метали са: <strong>Li · Na · K · Rb · Cs · Fr</strong><br>
+      Валентност: <strong>I</strong> (постоянна) · Изключително реактивни!
+    </div>
+    <div class="g2" style="margin-top:14px;">
+      <div>
+        <h3>Физични свойства:</h3>
+        <ul class="rl" style="font-size:.9em;">
+          <li>Сребристобели метали с метален блясък</li>
+          <li>Много <strong>меки</strong> — режат се с нож</li>
+          <li>Li, Na, K са по-<strong>леки от водата</strong> (плуват)</li>
+          <li>Добри проводници на ток и топлина</li>
+          <li>Съхраняват се в <strong>петрол</strong> (реагират с въздух и вода)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Химични реакции на Na:</h3>
+        <div class="ex">
+          <strong>С кислород:</strong><br>
+          4Na + O₂ → 2Na₂O<br><br>
+          <strong>С вода (бурно!):</strong><br>
+          2Na + 2H₂O → 2NaOH + H₂↑<br><br>
+          <strong>С хлор:</strong><br>
+          2Na + Cl₂ → 2NaCl
+        </div>
+        <div class="box box-red" style="margin-top:8px;">
+          Реактивността расте надолу в групата:<br>
+          Li &lt; Na &lt; K &lt; Rb &lt; Cs
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚗️ Халогени (VII А група)</h2>
+    <div class="box box-blue">
+      Халогените са: <strong>F · Cl · Br · I · At</strong><br>
+      Имат по 7 валентни електрона. Реактивността намалява надолу.
+    </div>
+    <div class="tbl-wrap" style="margin-top:14px;">
+      <table>
+        <tr><th>Елемент</th><th>Агрегатно<br>състояние</th><th>Цвят</th><th>Особеност</th></tr>
+        <tr><td><strong>F₂</strong> (флуор)</td><td>Газ</td><td>Бледожълт</td><td>Най-реактивен</td></tr>
+        <tr><td><strong>Cl₂</strong> (хлор)</td><td>Газ</td><td>Жълтозелен</td><td>Задушлив мирис</td></tr>
+        <tr><td><strong>Br₂</strong> (бром)</td><td>Течност</td><td>Кафяво-червен</td><td>Единственият течен неметал</td></tr>
+        <tr><td><strong>I₂</strong> (йод)</td><td>Твърдо</td><td>Тъмносив, метален блясък</td><td>Сублимира в лилав пар</td></tr>
+      </table>
+    </div>
+    <div class="box box-amber" style="margin-top:12px;">
+      <strong>Реакция на Na с Cl₂:</strong> 2Na + Cl₂ → 2NaCl (трапезна сол — хранителна и безвредна!)<br>
+      Два много реактивни елемента дават напълно безвредно съединение.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Метали и неметали</h2>
+    <div id="met-quiz"></div>
+    <button class="btn btn-pri" onclick="initMetQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══ КИСЕЛИНИ ══ -->
+<section id="kiselini" class="section">
+  <div class="card">
+    <h2>💧 Киселини и основи</h2>
+    <div class="g2">
+      <div style="background:#fef2f2;border:2px solid #fca5a5;border-radius:10px;padding:18px;">
+        <h3 style="color:var(--red);">Киселини</h3>
+        <ul class="rl" style="font-size:.9em;margin-top:8px;">
+          <li>Съдържат <strong>H⁺</strong> йони в разтвор</li>
+          <li><strong>pH &lt; 7</strong></li>
+          <li>Кисел вкус (лимон, оцет)</li>
+          <li>Червено оцветяват лакмуса</li>
+        </ul>
+        <div class="ex" style="background:white;margin-top:10px;font-size:.9em;">
+          HCl — солна (хлороводородна) киселина<br>
+          H₂SO₄ — сярна киселина<br>
+          HNO₃ — азотна киселина<br>
+          CH₃COOH — оцетна киселина
+        </div>
+      </div>
+      <div style="background:#f0fdf4;border:2px solid #86efac;border-radius:10px;padding:18px;">
+        <h3 style="color:var(--green);">Основи (хидроксиди)</h3>
+        <ul class="rl" style="font-size:.9em;margin-top:8px;">
+          <li>Съдържат <strong>OH⁻</strong> йони в разтвор</li>
+          <li><strong>pH &gt; 7</strong></li>
+          <li>Горчив вкус, хлъзгави</li>
+          <li>Синьо оцветяват лакмуса</li>
+        </ul>
+        <div class="ex" style="background:white;margin-top:10px;font-size:.9em;">
+          NaOH — натриева основа (сода каустик)<br>
+          KOH — калиева основа<br>
+          Ca(OH)₂ — гасена вар<br>
+          NH₄OH — амониева основа
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔵 рН скала и неутрализация</h2>
+    <div style="background:linear-gradient(90deg,#dc2626 0%,#ea580c 16%,#ca8a04 32%,#16a34a 50%,#0891b2 67%,#4f46e5 83%,#7c3aed 100%);border-radius:8px;height:28px;margin:10px 0;"></div>
+    <div style="display:flex;justify-content:space-between;font-size:.82em;margin-bottom:14px;">
+      <span>pH 0 — силна киселина</span><span>pH 7 — неутрален</span><span>pH 14 — силна основа</span>
+    </div>
+    <div class="g2">
+      <div class="ex">
+        <strong>Примери за pH:</strong><br>
+        Стомашен сок: pH ≈ 1.5 (силно кисел)<br>
+        Оцет: pH ≈ 3<br>
+        Дъждовна вода: pH ≈ 5.6<br>
+        Чиста вода: pH = 7 (неутрална)<br>
+        Кръв: pH ≈ 7.4<br>
+        Сапун: pH ≈ 10<br>
+        Сода каустик: pH ≈ 13
+      </div>
+      <div>
+        <div class="fml-card" style="margin-bottom:10px;">
+          <div class="fml">Киселина + Основа → Сол + H₂O</div>
+          <div class="fml-label">Реакция на неутрализация</div>
+        </div>
+        <div class="ex">
+          <strong>HCl + NaOH → NaCl + H₂O</strong><br>
+          Солна к-на + Натриева осн. → Трапезна сол + Вода<br><br>
+          <strong>H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Киселини и основи</h2>
+    <div id="kis-quiz"></div>
+    <button class="btn btn-pri" onclick="initKisQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══ ЕКОЛОГИЯ ══ -->
+<section id="ekologia" class="section">
+  <div class="card">
+    <h2>💧 Разтвори и масова дялност</h2>
+    <div class="fml-card">
+      <div class="fml">ω = m<sub>разтворено</sub> / m<sub>разтвор</sub> · 100%</div>
+      <div class="fml-label">Масова дялност (%) на разтворено вещество</div>
+    </div>
+    <div class="g2" style="margin-top:14px;">
+      <div class="ex">
+        <strong>Задача 1:</strong> В 100 g разтвор има 20 g NaCl. ω = ?<br>
+        <div class="steps">
+          <div class="step">ω = 20/100 · 100% = <strong>20%</strong></div>
+        </div>
+      </div>
+      <div class="ex">
+        <strong>Задача 2:</strong> ω = 10%, m(разтвор) = 200 g. Намери m(NaCl).<br>
+        <div class="steps">
+          <div class="step">m(NaCl) = ω · m(разтвор) / 100 = 10·200/100 = <strong>20 g</strong></div>
+        </div>
+      </div>
+      <div class="ex">
+        <strong>Задача 3:</strong> Имаме 50 g NaCl в 450 g вода. ω = ?<br>
+        <div class="steps">
+          <div class="step">m(разтвор) = 50 + 450 = 500 g</div>
+          <div class="step">ω = 50/500 · 100% = <strong>10%</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🌍 Опазване на околната среда</h2>
+    <div class="g2">
+      <div>
+        <h3 style="color:var(--red);">Основни проблеми:</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Проблем</th><th>Причина (химия)</th><th>Последствия</th></tr>
+            <tr><td><strong>Парников ефект</strong></td><td>CO₂, CH₄, N₂O от изгаряне</td><td>Глобално затопляне</td></tr>
+            <tr><td><strong>Киселинни дъждове</strong></td><td>SO₂, NOₓ от заводи и коли</td><td>Убиват гори и риби</td></tr>
+            <tr><td><strong>Замърсяване на водите</strong></td><td>Тежки метали, нефт, пестициди</td><td>Унищожава екосистемите</td></tr>
+            <tr><td><strong>Озонова дупка</strong></td><td>Фреони (CFC) от хладилници</td><td>Повече UV лъчение</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 style="color:var(--green);">Как химията помага:</h3>
+        <ul class="rl" style="font-size:.9em;">
+          <li>Катализатори за намаляване на вредните газове в колите</li>
+          <li>Биоразградими материали вместо пластмаса</li>
+          <li>Пречистване на отпадни води</li>
+          <li>Зелена химия — реакции без вредни отпадъци</li>
+          <li>Рециклиране на метали</li>
+        </ul>
+        <div class="box box-green" style="margin-top:10px;">
+          <strong>Киселинни дъждове:</strong><br>
+          SO₂ + H₂O → H₂SO₃ (сярна(IV) киселина)<br>
+          2NO₂ + H₂O → HNO₃ + HNO₂
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Разтвори и екология</h2>
+    <div id="ek-quiz"></div>
+    <button class="btn btn-pri" onclick="initEkQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══ ТЕСТ ══ -->
+<section id="test" class="section">
+  <div class="card">
+    <h2>📝 Мини-тест — Химия и екология</h2>
+    <p style="color:var(--muted);margin-bottom:18px;font-size:.93em;">12 въпроса от всички теми. Отговори и виж резултата.</p>
+    <div id="test-body"></div>
+    <div style="text-align:center;margin-top:18px;">
+      <button class="btn btn-pri" onclick="startTest()" id="test-start-btn">▶ Започни теста</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ── NAV ─── */
+function nav(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(el){document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));el.classList.add('active');}
+  window.scrollTo(0,0);
+  if(id==='formuli'   &&!document.querySelector('#form-quiz .q-wrap'))initFormQuiz();
+  if(id==='valentnost'&&!document.querySelector('#val-quiz  .q-wrap'))initValQuiz();
+  if(id==='reakcii'   &&!document.querySelector('#reac-quiz .q-wrap'))initReacQuiz();
+  if(id==='metali'    &&!document.querySelector('#met-quiz  .q-wrap'))initMetQuiz();
+  if(id==='kiselini'  &&!document.querySelector('#kis-quiz  .q-wrap'))initKisQuiz();
+  if(id==='ekologia'  &&!document.querySelector('#ek-quiz   .q-wrap'))initEkQuiz();
+}
+function highlightNav(id){
+  const m={home:0,formuli:1,valentnost:2,reakcii:3,metali:4,kiselini:5,ekologia:6,test:7};
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  if(m[id]!==undefined)document.querySelectorAll('nav a')[m[id]].classList.add('active');
+}
+
+/* ── QUIZ ENGINE ─── */
+function buildQuiz(cid,questions){
+  const c=document.getElementById(cid);c.innerHTML='';
+  questions.forEach((q,qi)=>{
+    const d=document.createElement('div');d.className='q-wrap';
+    d.innerHTML=`<div class="q-text">${qi+1}. ${q.q}</div>`+
+      (q.s?`<div class="q-sent">${q.s}</div>`:'')+
+      `<div class="opts">${q.opts.map((o,oi)=>`<button class="opt" onclick="pick(this,${oi},${q.ans},'${esc(q.exp)}','${cid}',${qi})">${o}</button>`).join('')}</div>`+
+      `<div class="fb" id="fb-${cid}-${qi}"></div>`;
+    c.appendChild(d);
+  });
+}
+function esc(s){return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;');}
+function pick(btn,oi,ans,exp,cid,qi){
+  const w=btn.closest('.q-wrap');
+  if(w.querySelector('.opt:disabled'))return;
+  w.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const fb=document.getElementById(`fb-${cid}-${qi}`);
+  if(oi===ans){btn.classList.add('correct');fb.textContent='✅ Браво! '+exp;fb.className='fb show fb-ok';}
+  else{btn.classList.add('wrong');w.querySelectorAll('.opt')[ans].classList.add('correct');fb.textContent='❌ Грешка. '+exp;fb.className='fb show fb-err';}
+}
+function shuffle(arr){return[...arr].sort(()=>Math.random()-.5);}
+
+/* ── ФОРМУЛИ ─── */
+const formData=[
+  {q:'Изчисли Mr(H₂O) [Ar: H=1, O=16]',opts:['16','17','18','20'],ans:2,exp:'Mr = 2·1 + 16 = 18.'},
+  {q:'Изчисли Mr(CO₂) [Ar: C=12, O=16]',opts:['28','44','48','56'],ans:1,exp:'Mr = 12 + 2·16 = 12 + 32 = 44.'},
+  {q:'Изчисли Mr(NaCl) [Ar: Na=23, Cl=35.5]',opts:['23','35.5','58.5','71'],ans:2,exp:'Mr = 23 + 35.5 = 58.5.'},
+  {q:'Колко атома водород (H) има в H₂SO₄?',opts:['1','2','4','6'],ans:1,exp:'Индексът 2 след H означава 2 атома водород.'},
+  {q:'Изчисли Mr(H₂SO₄) [Ar: H=1, S=32, O=16]',opts:['80','96','98','100'],ans:2,exp:'Mr = 2·1 + 32 + 4·16 = 2 + 32 + 64 = 98.'},
+  {q:'Формулата Al₂O₃ съдържа:',opts:['2 атома Al и 2 атома O','1 Al и 3 O','2 Al и 3 O','3 Al и 2 O'],ans:2,exp:'Индексите 2 и 3 показват: 2 атома Al и 3 атома O.'},
+  {q:'Mr(Ca(OH)₂) = ? [Ar: Ca=40, O=16, H=1]',opts:['57','74','78','82'],ans:1,exp:'Mr = 40 + 2·(16+1) = 40 + 34 = 74.'}
+];
+function initFormQuiz(){buildQuiz('form-quiz',shuffle(formData).slice(0,5));}
+
+/* ── ВАЛЕНТНОСТ ─── */
+const valData=[
+  {q:'Al(III) + O(II) → формулата е:',opts:['AlO','Al₂O₃','AlO₂','Al₃O₂'],ans:1,exp:'НОК(3,2)=6. Al: 6÷3=2, O: 6÷2=3 → Al₂O₃.'},
+  {q:'Fe(III) + Cl(I) → формулата е:',opts:['FeCl','FeCl₂','FeCl₃','Fe₃Cl'],ans:2,exp:'НОК(3,1)=3. Fe: 3÷3=1, Cl: 3÷1=3 → FeCl₃.'},
+  {q:'Na(I) + O(II) → формулата е:',opts:['NaO','Na₂O','NaO₂','Na₂O₂'],ans:1,exp:'НОК(1,2)=2. Na: 2÷1=2, O: 2÷2=1 → Na₂O.'},
+  {q:'Ca(II) + Cl(I) → формулата е:',opts:['CaCl','CaCl₂','Ca₂Cl','Ca₂Cl₃'],ans:1,exp:'НОК(2,1)=2. Ca: 2÷2=1, Cl: 2÷1=2 → CaCl₂.'},
+  {q:'Валентността се означава с:',opts:['арабски цифри','римски цифри','индекси','коефициенти'],ans:1,exp:'Валентността задължително се записва с римски цифри: I, II, III...'},
+  {q:'Mg(II) + O(II) → формулата е:',opts:['MgO','Mg₂O₂','Mg₂O','MgO₂'],ans:0,exp:'НОК(2,2)=2. Mg: 2÷2=1, O: 2÷2=1 → MgO (индексите 1 не се пишат).'},
+  {q:'Al(III) + Cl(I) → формулата е:',opts:['AlCl','AlCl₂','AlCl₃','Al₃Cl'],ans:2,exp:'НОК(3,1)=3. Al: 3÷3=1, Cl: 3÷1=3 → AlCl₃.'}
+];
+function initValQuiz(){buildQuiz('val-quiz',shuffle(valData).slice(0,5));}
+
+/* ── РЕАКЦИИ ─── */
+const reacData=[
+  {q:'2Na + Cl₂ → 2NaCl е реакция от вид:',opts:['Разложение','Замяна','Синтез','Неутрализация'],ans:2,exp:'Две прости вещества се обединяват в едно → синтез (съединение).'},
+  {q:'2H₂O → 2H₂ + O₂ е реакция от вид:',opts:['Синтез','Разложение','Замяна','Неутрализация'],ans:1,exp:'Едно вещество се разпада на две → разложение.'},
+  {q:'HCl + NaOH → ? + ?',opts:['HNa + ClOH','NaCl + H₂O','Na + ClOH + H','NaCl + OH₂'],ans:1,exp:'Киселина + Основа → Сол + Вода → NaCl + H₂O.'},
+  {q:'При изравняване на химично уравнение се поставят:',opts:['Индекси вътре в формулите','Коефициенти пред формулите','Нови символи','Скоби'],ans:1,exp:'Поставяме коефициенти (числа пред формулите). Индексите НЕ се сменят!'},
+  {q:'Проверка: 2H₂ + O₂ → 2H₂O — уравнението е:',opts:['Неизравнено','Правилно изравнено','Погрешно написано','Непълно'],ans:1,exp:'Ляво: 4H + 2O; дясно: 4H + 2O ✅ — изравнено правилно.'},
+  {q:'Zn + 2HCl → ZnCl₂ + H₂↑ е реакция от вид:',opts:['Синтез','Разложение','Замяна','Неутрализация'],ans:2,exp:'Метал измества водород от киселина → реакция на замяна.'}
+];
+function initReacQuiz(){buildQuiz('reac-quiz',shuffle(reacData).slice(0,5));}
+
+/* ── МЕТАЛИ ─── */
+const metData=[
+  {q:'Алкалните метали са в група:',opts:['IA (първа А)','IIA','VIIA','VIII'],ans:0,exp:'Алкалните метали (Li, Na, K...) са в група IA (група 1) на периодичната таблица.'},
+  {q:'При реакцията Na + H₂O се отделя газ:',opts:['O₂','H₂','CO₂','Cl₂'],ans:1,exp:'2Na + 2H₂O → 2NaOH + H₂↑. Отделя се водород H₂.'},
+  {q:'Хлорът Cl₂ при стайна температура е:',opts:['Твърдо вещество','Течност','Газ','Плазма'],ans:2,exp:'Cl₂ е жълтозелен газ с задушлив мирис при стайна температура.'},
+  {q:'Кой халоген е течен при стайна температура?',opts:['F₂','Cl₂','Br₂','I₂'],ans:2,exp:'Br₂ (бром) е единственият неметал, течен при стайна температура.'},
+  {q:'Алкалните метали се съхраняват в:',opts:['Вода','Алкохол','Петрол','Въздух'],ans:2,exp:'Алкалните метали реагират бурно с вода и кислород от въздуха, затова се съхраняват в петрол.'},
+  {q:'Реактивността на алкалните метали надолу в групата:',opts:['Намалява','Нараства','Остава постоянна','Не може да се предвиди'],ans:1,exp:'Li < Na < K < Rb < Cs — реактивността нараства надолу в групата.'}
+];
+function initMetQuiz(){buildQuiz('met-quiz',shuffle(metData).slice(0,5));}
+
+/* ── КИСЕЛИНИ ─── */
+const kisData=[
+  {q:'Киселините имат:',opts:['pH > 7','pH = 7','pH < 7','pH = 14'],ans:2,exp:'Киселините имат pH < 7. Колкото по-ниско pH, толкова по-силна киселина.'},
+  {q:'Основите (хидроксидите) имат:',opts:['pH > 7','pH = 7','pH < 7','pH = 0'],ans:0,exp:'Основите имат pH > 7. Колкото по-високо pH, толкова по-силна основа.'},
+  {q:'Неутрален разтвор (чиста вода) има pH:',opts:['pH = 0','pH = 7','pH = 14','pH = 4'],ans:1,exp:'Неутралният разтвор (чиста вода) има pH = 7.'},
+  {q:'Продуктите от неутрализацията са:',opts:['Само сол','Само вода','Сол + вода','Киселина + основа'],ans:2,exp:'Киселина + Основа → Сол + Вода. Затова се казва "неутрализация" — рН се доближава до 7.'},
+  {q:'NaOH е:',opts:['Киселина','Основа','Сол','Оксид'],ans:1,exp:'NaOH (натриева основа / сода каустик) е основа — съдържа OH⁻ йони.'},
+  {q:'H₂SO₄ е:',opts:['Основа','Оксид','Сол','Киселина'],ans:3,exp:'H₂SO₄ е сярна киселина — съдържа H⁺ йони и има pH < 7.'},
+  {q:'Реакцията HCl + NaOH → NaCl + H₂O е:',opts:['Синтез','Разложение','Замяна','Неутрализация'],ans:3,exp:'Реакция между киселина и основа = неутрализация. Продуктите са сол + вода.'}
+];
+function initKisQuiz(){buildQuiz('kis-quiz',shuffle(kisData).slice(0,5));}
+
+/* ── ЕКОЛОГИЯ ─── */
+const ekData=[
+  {q:'ω = 20%, m(разтвор) = 100 g → m(разтворено) = ?',opts:['2 g','10 g','20 g','50 g'],ans:2,exp:'m = ω · m(р-р) / 100 = 20 · 100/100 = 20 g.'},
+  {q:'50 g NaCl в 450 g вода → ω = ?',opts:['5%','10%','11%','50%'],ans:1,exp:'m(р-р) = 50+450 = 500 g; ω = 50/500·100 = 10%.'},
+  {q:'Киселинните дъждове са причинени главно от:',opts:['O₂ и N₂','CO₂','SO₂ и NOₓ','H₂O'],ans:2,exp:'SO₂ и NOₓ от заводи и автомобили реагират с водата в атмосферата и образуват кисели валежи.'},
+  {q:'Парниковият ефект е причинен главно от:',opts:['O₂','CO₂ и CH₄','N₂','Ar'],ans:1,exp:'Главните парникови газове са CO₂ (от изгаряне на горива) и CH₄ (метан).'},
+  {q:'Озоновата дупка е причинена от:',opts:['CO₂','SO₂','Фреони (CFC)','NOₓ'],ans:2,exp:'Фреоните (хлорофлуоровъглероди, CFC) от стари хладилници и климатици разрушават озоновия слой.'},
+  {q:'10 g NaCl в 90 g вода → ω = ?',opts:['1%','9%','10%','11%'],ans:2,exp:'m(р-р) = 10+90 = 100 g; ω = 10/100·100 = 10%.'}
+];
+function initEkQuiz(){buildQuiz('ek-quiz',shuffle(ekData).slice(0,4));}
+
+/* ── ТЕСТ ─── */
+const testPool=[
+  {q:'Mr(CO₂) = ? [Ar: C=12, O=16]',opts:['28','40','44','48'],ans:2,exp:'Mr = 12 + 2·16 = 44.'},
+  {q:'Al(III) + O(II) → формулата е:',opts:['AlO','Al₂O₃','AlO₂','Al₃O'],ans:1,exp:'НОК(3,2)=6 → Al₂O₃.'},
+  {q:'2Na + Cl₂ → 2NaCl е реакция от вид:',opts:['Разложение','Замяна','Синтез','Неутрализация'],ans:2,exp:'Два елемента се обединяват → синтез.'},
+  {q:'HCl + NaOH → ?',opts:['HNa + ClOH','NaCl + H₂O','Na + Cl + H₂O','NaH + ClO'],ans:1,exp:'Неутрализация: киселина + основа → сол + вода → NaCl + H₂O.'},
+  {q:'Киселините имат pH:',opts:['pH > 7','pH = 7','pH < 7','pH = 14'],ans:2,exp:'Киселини → pH < 7. Основи → pH > 7.'},
+  {q:'Алкалните метали се съхраняват в:',opts:['Вода','Алкохол','Петрол','Въздух'],ans:2,exp:'Бурно реагират с вода и кислород → пазят се в петрол.'},
+  {q:'Кой халоген е течен при стайна температура?',opts:['F₂','Cl₂','Br₂','I₂'],ans:2,exp:'Бром (Br₂) е единственият неметал, течен при стайна температура.'},
+  {q:'ω = 15%, m(разтвор) = 200 g → m(разтворено) = ?',opts:['15 g','20 g','30 g','50 g'],ans:2,exp:'m = 15/100 · 200 = 30 g.'},
+  {q:'Киселинните дъждове се причиняват от:',opts:['O₂ и N₂','CO₂','SO₂ и NOₓ','H₂ и O₂'],ans:2,exp:'SO₂ и NOₓ от промишлеността и транспорта образуват кисели дъждове.'},
+  {q:'При изравняване на уравнения се поставят:',opts:['Нови индекси','Коефициенти пред формулите','Нови елементи','Скоби'],ans:1,exp:'Само коефициенти пред формулите. Индексите в самите формули НЕ се сменят.'},
+  {q:'Mr(NaCl) = ? [Ar: Na=23, Cl=35.5]',opts:['23','35.5','58.5','71'],ans:2,exp:'Mr = 23 + 35.5 = 58.5.'},
+  {q:'Ca(II) + Cl(I) → формулата е:',opts:['CaCl','CaCl₂','Ca₂Cl','Ca₂Cl₂'],ans:1,exp:'НОК(2,1)=2. Ca: 2÷2=1, Cl: 2÷1=2 → CaCl₂.'}
+];
+
+let tScore=0,tDone=0,tTotal=0;
+function startTest(){
+  document.getElementById('test-start-btn').style.display='none';
+  tScore=0;tDone=0;
+  const qs=shuffle(testPool).slice(0,12);tTotal=qs.length;
+  const body=document.getElementById('test-body');
+  body.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:.88em;color:var(--muted);margin-bottom:4px;"><span>Прогрес</span><span id="t-prog-txt">0 / ${tTotal}</span></div><div class="prog-bar"><div class="prog-fill" id="t-prog" style="width:0%"></div></div>`;
+  qs.forEach((q,qi)=>{
+    const d=document.createElement('div');d.className='q-wrap';
+    d.innerHTML=`<div class="q-text">${qi+1}. ${q.q}</div><div class="opts">${q.opts.map((o,oi)=>`<button class="opt" onclick="testPick(this,${oi},${q.ans},'${esc(q.exp)}',${qi},${tTotal})">${o}</button>`).join('')}</div><div class="fb" id="t-fb-${qi}"></div>`;
+    body.appendChild(d);
+  });
+}
+function testPick(btn,oi,ans,exp,qi,total){
+  const w=btn.closest('.q-wrap');if(w.querySelector('.opt:disabled'))return;
+  w.querySelectorAll('.opt').forEach(b=>b.disabled=true);tDone++;
+  const fb=document.getElementById(`t-fb-${qi}`);
+  if(oi===ans){tScore++;btn.classList.add('correct');fb.textContent='✅ '+exp;fb.className='fb show fb-ok';}
+  else{btn.classList.add('wrong');w.querySelectorAll('.opt')[ans].classList.add('correct');fb.textContent='❌ '+exp;fb.className='fb show fb-err';}
+  document.getElementById('t-prog-txt').textContent=`${tDone} / ${total}`;
+  document.getElementById('t-prog').style.width=`${(tDone/total)*100}%`;
+  if(tDone===total)setTimeout(()=>showScore(total),400);
+}
+function showScore(total){
+  const body=document.getElementById('test-body');
+  const pct=Math.round(tScore/total*100);
+  let ico,msg;
+  if(pct>=90){ico='🏆';msg='Отличен химик! Прекрасно!';}
+  else if(pct>=70){ico='😊';msg='Добре! Повтори 1-2 теми.';}
+  else if(pct>=50){ico='💪';msg='Не се отказвай! Прегледай грешките.';}
+  else{ico='📚';msg='Върни се към теорията — ще стане!';}
+  const sd=document.createElement('div');sd.className='score-box';
+  sd.innerHTML=`<div style="font-size:2.5em;">${ico}</div><div class="score-num">${tScore} / ${total}</div><div style="font-size:1.15em;margin:6px 0;">${pct}%</div><div style="opacity:.9;">${msg}</div><button class="btn btn-whi" style="margin-top:18px;" onclick="document.getElementById('test-body').innerHTML='';document.getElementById('test-start-btn').style.display='inline-block';">🔄 Опитай отново</button>`;
+  body.appendChild(sd);
+}
+</script>
+</body>
+</html>

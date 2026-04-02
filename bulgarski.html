@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>НВО Подготовка — Български език 7. клас</title>
+<style>
+:root {
+  --blue:   #2563eb;
+  --blue-d: #1d4ed8;
+  --green:  #059669;
+  --amber:  #d97706;
+  --red:    #dc2626;
+  --purple: #7c3aed;
+  --cyan:   #0891b2;
+  --bg:     #f0f4f8;
+  --card:   #ffffff;
+  --text:   #1e293b;
+  --muted:  #64748b;
+  --border: #e2e8f0;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;}
+
+/* ── HEADER ──────────────────────────── */
+header{
+  background:linear-gradient(135deg,var(--blue) 0%,var(--blue-d) 100%);
+  color:#fff;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(0,0,0,.25);
+}
+.h-inner{
+  max-width:1200px;margin:0 auto;padding:14px 24px;
+  display:flex;align-items:center;gap:14px;
+}
+.h-icon{font-size:2em;}
+.h-title h1{font-size:1.35em;font-weight:700;}
+.h-title p{font-size:.82em;opacity:.85;}
+
+/* ── NAV ─────────────────────────────── */
+nav{background:rgba(0,0,0,.18);overflow-x:auto;}
+nav ul{
+  max-width:1200px;margin:0 auto;padding:0 16px;
+  display:flex;list-style:none;gap:2px;white-space:nowrap;
+}
+nav a{
+  display:block;padding:9px 14px;color:rgba(255,255,255,.82);
+  text-decoration:none;font-size:.88em;border-radius:6px 6px 0 0;
+  transition:all .2s;
+}
+nav a:hover{background:rgba(255,255,255,.18);color:#fff;}
+nav a.active{background:#fff;color:var(--blue);font-weight:700;}
+
+/* ── MAIN ────────────────────────────── */
+main{max-width:1200px;margin:0 auto;padding:28px 20px;}
+.section{display:none;}
+.section.active{display:block;}
+
+/* ── CARD ────────────────────────────── */
+.card{
+  background:var(--card);border-radius:14px;
+  padding:24px;margin-bottom:22px;
+  box-shadow:0 1px 4px rgba(0,0,0,.09);border:1px solid var(--border);
+}
+.card h2{
+  font-size:1.35em;color:var(--blue);margin-bottom:16px;
+  padding-bottom:10px;border-bottom:2px solid var(--border);
+}
+.card h3{font-size:1.05em;margin:16px 0 8px;}
+
+/* ── CALLOUTS ────────────────────────── */
+.box{padding:14px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:.95em;}
+.box-blue  {background:#eff6ff;border-left:4px solid var(--blue);}
+.box-green {background:#f0fdf4;border-left:4px solid var(--green);}
+.box-amber {background:#fffbeb;border-left:4px solid var(--amber);}
+.box-red   {background:#fef2f2;border-left:4px solid var(--red);}
+
+/* ── TABLE ───────────────────────────── */
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:.93em;}
+th{background:var(--blue);color:#fff;padding:11px 14px;text-align:left;}
+td{padding:9px 14px;border-bottom:1px solid var(--border);}
+tr:nth-child(even) td{background:#f8fafc;}
+tr:hover td{background:#eff6ff;}
+
+/* ── EXAMPLE ─────────────────────────── */
+.ex{
+  background:#f8fafc;border:1px solid var(--border);
+  border-radius:8px;padding:14px;margin:10px 0;font-style:italic;
+}
+
+/* ── COLOUR HELPERS ──────────────────── */
+.c-pgs{color:var(--green);font-weight:700;}
+.c-sgs{color:var(--purple);font-weight:700;}
+.c-sis{color:var(--cyan);font-weight:700;}
+.c-sub{color:var(--red);font-weight:700;}
+.c-obj{color:var(--amber);font-weight:700;}
+
+/* ── GRID ────────────────────────────── */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+
+/* ── SKAZUEMO CARDS ──────────────────── */
+.sk-card{border-radius:10px;padding:18px;text-align:center;}
+.sk-pgs{background:#f0fdf4;border:2px solid #86efac;}
+.sk-sgs{background:#faf5ff;border:2px solid #d8b4fe;}
+.sk-sis{background:#eff6ff;border:2px solid #93c5fd;}
+.sk-card .lbl{font-weight:700;font-size:1.1em;margin-bottom:6px;}
+.sk-card .fml{font-size:.82em;color:var(--muted);margin-bottom:10px;}
+.sk-card .exx{font-style:italic;font-size:.88em;}
+
+/* ── HOME TOPIC CARDS ────────────────── */
+.tc{
+  background:#fff;border-radius:12px;padding:20px;
+  cursor:pointer;border:2px solid var(--border);
+  transition:all .2s;text-align:center;
+}
+.tc:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 4px 14px rgba(37,99,235,.15);}
+.tc .ico{font-size:2.2em;margin-bottom:6px;}
+.tc h3{font-size:.95em;color:var(--blue);}
+.tc p{font-size:.8em;color:var(--muted);margin-top:4px;}
+
+/* ── HERO ────────────────────────────── */
+.hero{
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  color:#fff;border-radius:16px;padding:36px;
+  margin-bottom:28px;text-align:center;
+}
+.hero h2{font-size:1.9em;margin-bottom:10px;}
+.hero p{font-size:1.05em;opacity:.92;max-width:580px;margin:0 auto 22px;}
+
+/* ── BUTTONS ─────────────────────────── */
+.btn{
+  display:inline-block;padding:9px 20px;border-radius:8px;
+  font-size:.93em;cursor:pointer;border:none;font-family:inherit;
+  transition:all .2s;font-weight:600;
+}
+.btn-pri{background:var(--blue);color:#fff;}
+.btn-pri:hover{background:var(--blue-d);}
+.btn-sec{background:#e2e8f0;color:var(--text);}
+.btn-sec:hover{background:#cbd5e1;}
+.btn-whi{background:#fff;color:var(--blue);}
+.btn-whi:hover{background:#eff6ff;}
+
+/* ── QUIZ ────────────────────────────── */
+.q-wrap{
+  background:#fff;border:1px solid var(--border);
+  border-radius:12px;padding:18px;margin-bottom:16px;
+}
+.q-wrap .q-text{font-size:1.02em;font-weight:600;margin-bottom:14px;}
+.q-sent{
+  font-style:italic;font-size:1.05em;
+  background:#f8fafc;padding:10px 14px;border-radius:6px;
+  margin-bottom:14px;border-left:3px solid var(--amber);
+}
+.opts{display:grid;gap:7px;}
+.opt{
+  background:#fff;border:2px solid var(--border);border-radius:8px;
+  padding:9px 14px;cursor:pointer;text-align:left;
+  font-size:.93em;transition:all .2s;font-family:inherit;
+}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#eff6ff;}
+.opt.correct{background:#f0fdf4;border-color:var(--green);color:#166534;}
+.opt.wrong{background:#fef2f2;border-color:var(--red);color:#991b1b;}
+.fb{
+  margin-top:10px;padding:9px 13px;border-radius:6px;
+  font-size:.88em;display:none;
+}
+.fb.show{display:block;}
+.fb-ok{background:#f0fdf4;color:#166534;border:1px solid #86efac;}
+.fb-err{background:#fef2f2;color:#991b1b;border:1px solid #fca5a5;}
+.fb-info{background:#eff6ff;color:#1e40af;border:1px solid #93c5fd;}
+
+/* ── PROGRESS ────────────────────────── */
+.prog-bar{background:var(--border);border-radius:99px;height:8px;overflow:hidden;margin:10px 0;}
+.prog-fill{background:var(--green);height:100%;transition:width .5s;}
+
+/* ── SCORE ───────────────────────────── */
+.score-box{
+  text-align:center;padding:28px;
+  background:linear-gradient(135deg,var(--blue),var(--blue-d));
+  color:#fff;border-radius:14px;margin-top:22px;
+}
+.score-num{font-size:3em;font-weight:700;}
+
+/* ── TRANSFORM ───────────────────────── */
+.tr-wrap{border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:14px;background:#fff;}
+.tr-input{
+  width:100%;padding:9px 13px;border:2px solid var(--border);
+  border-radius:8px;font-size:1em;font-family:inherit;margin:8px 0;
+  transition:border-color .2s;
+}
+.tr-input:focus{outline:none;border-color:var(--blue);}
+
+/* ── BADGE ───────────────────────────── */
+.badge{
+  display:inline-block;padding:1px 7px;border-radius:99px;
+  font-size:.72em;font-weight:700;margin-left:4px;
+  background:#fce7f3;color:#9d174d;vertical-align:middle;
+}
+
+ul.rl,ol.rl{padding-left:22px;}
+ul.rl li,ol.rl li{margin-bottom:7px;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px;}
+
+@media(max-width:680px){
+  main{padding:12px;}
+  .hero{padding:22px;}
+  .hero h2{font-size:1.4em;}
+  .h-title h1{font-size:1.1em;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-inner">
+    <a href="index.html" style="color:rgba(255,255,255,.75);text-decoration:none;font-size:.85em;white-space:nowrap;padding:6px 12px;border:1px solid rgba(255,255,255,.35);border-radius:6px;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='transparent'">← Начало</a>
+    <div class="h-icon">📚</div>
+    <div class="h-title">
+      <h1>НВО Подготовка — Български език</h1>
+      <p>7. клас · Теория · Примери · Практика</p>
+    </div>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#" class="active" onclick="nav('home',this)">🏠 Начало</a></li>
+      <li><a href="#" onclick="nav('skazuemo',this)">⚡ Сказуемо<span class="badge">Важно!</span></a></li>
+      <li><a href="#" onclick="nav('sintaksis',this)">🔍 Синтактичен разбор</a></li>
+      <li><a href="#" onclick="nav('obosob',this)">✏️ Обособени части</a></li>
+      <li><a href="#" onclick="nav('chlen',this)">🔤 Пълен / Кратък член</a></li>
+      <li><a href="#" onclick="nav('transform',this)">🔄 Трансформация</a></li>
+      <li><a href="#" onclick="nav('test',this)">📝 Мини-тест</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<!-- ══════════════════════════════════════════
+     НАЧАЛО
+══════════════════════════════════════════════ -->
+<section id="home" class="section active">
+  <div class="hero">
+    <h2>Готов за НВО! 💪</h2>
+    <p>Тук ще намериш всичко, което трябва да знаеш за изпита по Български език в 7. клас. Теория, примери и интерактивни упражнения.</p>
+    <button class="btn btn-whi" onclick="nav('test',null);highlightNav('test')">Започни мини-тест →</button>
+  </div>
+
+  <div class="g3" style="margin-bottom:22px;">
+    <div class="tc" onclick="nav('skazuemo',null);highlightNav('skazuemo')">
+      <div class="ico">⚡</div><h3>Видове сказуемо</h3>
+      <p>ПГС, СГС и СИС — разлики и капани</p>
+    </div>
+    <div class="tc" onclick="nav('sintaksis',null);highlightNav('sintaksis')">
+      <div class="ico">🔍</div><h3>Синтактичен разбор</h3>
+      <p>Подлог, сказуемо, допълнение, определение...</p>
+    </div>
+    <div class="tc" onclick="nav('obosob',null);highlightNav('obosob')">
+      <div class="ico">✏️</div><h3>Обособени части</h3>
+      <p>Запетаи при обособяване</p>
+    </div>
+    <div class="tc" onclick="nav('chlen',null);highlightNav('chlen')">
+      <div class="ico">🔤</div><h3>Пълен / Кратък член</h3>
+      <p>Правилото „Той / Него"</p>
+    </div>
+    <div class="tc" onclick="nav('transform',null);highlightNav('transform')">
+      <div class="ico">🔄</div><h3>Трансформация</h3>
+      <p>ПГС → СГС: стъпка по стъпка</p>
+    </div>
+    <div class="tc" onclick="nav('test',null);highlightNav('test')">
+      <div class="ico">📝</div><h3>Мини-тест</h3>
+      <p>10 въпроса от всички теми</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Твоите пропуски от контролната</h2>
+    <div class="g2">
+      <div class="box box-amber">
+        <strong>⚠️ СГС vs. Сложни глаголни времена</strong><br><br>
+        „бе спечелил", „беше се налудувал" — <strong>НЕ са СИС!</strong><br>
+        Те са минало предварително → <span class="c-pgs">ПГС</span><br><br>
+        <span class="c-sgs">СГС</span> = спомагателен глагол + <strong>да + глагол</strong><br>
+        Пример: „почнаха <strong>да правят</strong>"
+      </div>
+      <div class="box box-amber">
+        <strong>⚠️ Подлог vs. Допълнение</strong><br><br>
+        „Излезе първият брой." → „брой" е <span class="c-sub">подлогът</span>!<br><br>
+        1. Намери сказуемото<br>
+        2. Питай „Кой?" → подлог<br>
+        3. Питай „Кого/Какво?" → допълнение
+      </div>
+      <div class="box box-amber">
+        <strong>⚠️ Пълен или кратък член?</strong><br><br>
+        Замени с <strong>ТОЙ</strong> → пиши <strong>-ят / -ият</strong><br>
+        Замени с <strong>НЕГО</strong> → пиши <strong>-а / -я</strong><br><br>
+        „победителЯТ се качи" (подлог = ТОЙ)<br>
+        „поздравиха победителЯ" (допълнение = НЕГО)
+      </div>
+      <div class="box box-amber">
+        <strong>⚠️ Обособени части</strong><br><br>
+        Обособена = „добавка" — махни я и изречението<br>
+        пак е пълно. Огражда се с <strong>запетаи</strong>.<br><br>
+        „Момчето, <strong>уморено от игра</strong>, легна." ✓
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     СКАЗУЕМО
+══════════════════════════════════════════════ -->
+<section id="skazuemo" class="section">
+  <div class="card">
+    <h2>⚡ Видове сказуемо</h2>
+    <div class="box box-blue">
+      <strong>Сказуемото</strong> е главна част на изречението — обозначава действието или състоянието на подлога.
+      Има три вида.
+    </div>
+
+    <div class="g3" style="margin-top:18px;">
+      <div class="sk-card sk-pgs">
+        <div class="lbl c-pgs">✅ ПГС</div>
+        <div style="font-size:.9em;">Просто глаголно сказуемо</div>
+        <div class="fml">= един глагол (вкл. сложни времена)</div>
+        <div class="exx">
+          „тича" · „учи"<br>
+          „<strong>бе спечелил</strong>" · „се върна"<br>
+          „беше дошъл" · „ще е дошъл"
+        </div>
+      </div>
+      <div class="sk-card sk-sgs">
+        <div class="lbl c-sgs">⚡ СГС</div>
+        <div style="font-size:.9em;">Съставно глаголно сказуемо</div>
+        <div class="fml">= спомагателен глагол + да + основен глагол</div>
+        <div class="exx">
+          „почна <strong>да тича</strong>"<br>
+          „иска <strong>да учи</strong>"<br>
+          „трябва <strong>да дойде</strong>"
+        </div>
+      </div>
+      <div class="sk-card sk-sis">
+        <div class="lbl c-sis">🔵 СИС</div>
+        <div style="font-size:.9em;">Съставно именно сказуемо</div>
+        <div class="fml">= „съм" / синоним + прилагателно / съществително</div>
+        <div class="exx">
+          „е <strong>висок</strong>"<br>
+          „беше <strong>русолик</strong>"<br>
+          „стана <strong>лекар</strong>"
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔴 Капанът: ПГС или СИС?</h2>
+    <div class="box box-red">
+      <strong>Внимание!</strong> Мин. предварително, мин. несвършено и бъдеще в миналото ИЗГЛЕЖДАТ като СИС, но са просто сложни форми на един глагол → <span class="c-pgs">ПГС</span>!
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Изречение</th><th>Вид</th><th>Обяснение</th></tr>
+        <tr>
+          <td>„бе <strong>спечелил</strong>"</td>
+          <td><span class="c-pgs">ПГС</span></td>
+          <td>Мин. предварително — сложна форма на 1 глагол</td>
+        </tr>
+        <tr>
+          <td>„се <strong>върна</strong>"</td>
+          <td><span class="c-pgs">ПГС</span></td>
+          <td>Възвратен глагол — „се" е частица, не отделна дума</td>
+        </tr>
+        <tr>
+          <td>„беше <strong>налудувал</strong> се"</td>
+          <td><span class="c-pgs">ПГС</span></td>
+          <td>Мин. предварително на „налудувам се"</td>
+        </tr>
+        <tr>
+          <td>„почнаха <strong>да правят</strong>"</td>
+          <td><span class="c-sgs">СГС</span></td>
+          <td>„почнаха" = спом. глагол + „да правят" = да-конструкция</td>
+        </tr>
+        <tr>
+          <td>„беше <strong>русолик</strong>"</td>
+          <td><span class="c-sis">СИС</span></td>
+          <td>„беше" = форма на „съм" + „русолик" = прилагателно</td>
+        </tr>
+        <tr>
+          <td>„стана <strong>лекар</strong>"</td>
+          <td><span class="c-sis">СИС</span></td>
+          <td>„стана" = синоним на „съм" + „лекар" = съществително</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔑 Как да разпозная? — 3 стъпки</h2>
+    <div class="box box-green">
+      <strong>Стъпка 1 — Търси „да + глагол"</strong><br>
+      Ако има „да + глагол" и преди него стои спомагателен глагол (мога, искам, започвам, трябва...) → <span class="c-sgs">СГС</span>
+    </div>
+    <div class="box box-green">
+      <strong>Стъпка 2 — Търси прилагателно/съществително след „съм"-глагол</strong><br>
+      Ако след „съм / стана / изглеждам / оставам" стои прилагателно или съществително → <span class="c-sis">СИС</span>
+    </div>
+    <div class="box box-green">
+      <strong>Стъпка 3 — Ако нищо от горното не е вярно</strong><br>
+      Обикновен глагол или сложна глаголна форма → <span class="c-pgs">ПГС</span>
+    </div>
+
+    <h3>Спомагателни глаголи за СГС:</h3>
+    <div class="ex">
+      <strong>Начало:</strong> започвам, почвам, захващам се<br>
+      <strong>Продължаване:</strong> продължавам, не спирам<br>
+      <strong>Край:</strong> спирам, преставам, свършвам<br>
+      <strong>Желание / необходимост:</strong> искам, желая, мога, умея, трябва, обичам, смея
+    </div>
+
+    <h3>Синоними на „съм" (за СИС):</h3>
+    <div class="ex">
+      ставам · стана · изглеждам · оставам · оказвам се · наричам се · считам се
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Познай вида на сказуемото</h2>
+    <div id="sk-quiz"></div>
+    <button class="btn btn-pri" onclick="initSkQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     СИНТАКТИЧЕН РАЗБОР
+══════════════════════════════════════════════ -->
+<section id="sintaksis" class="section">
+  <div class="card">
+    <h2>🔍 Части на изречението</h2>
+    <div class="box box-blue">
+      При синтактичния разбор определяме каква роля изпълнява всяка дума или словосъчетание в изречението.
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Синтактична функция</th><th>Въпрос</th><th>Пример</th><th>Знак</th></tr>
+        <tr>
+          <td><strong style="color:var(--red);">Подлог</strong></td>
+          <td>Кой? Какво? (извършва действието)</td>
+          <td>„<span class="c-sub">Момчето</span> тича."</td>
+          <td>___ (една линия)</td>
+        </tr>
+        <tr>
+          <td><strong>Сказуемо</strong></td>
+          <td>Какво прави? Какво е?</td>
+          <td>„Момчето <span class="c-pgs">тича</span>."</td>
+          <td>=== (две линии)</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--amber);">Допълнение</strong></td>
+          <td>Кого? Какво? (обект на действието)</td>
+          <td>„Виждам <span class="c-obj">брат ми</span>."</td>
+          <td>- - - (прекъсната)</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--purple);">Определение</strong></td>
+          <td>Кой? Какъв? Чий?</td>
+          <td>„<span style="color:var(--purple);font-weight:700;">Новото</span> момче тича."</td>
+          <td>~~~ (вълниста)</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--cyan);">Обстоятелствено пояснение</strong></td>
+          <td>Кога? Къде? Как? Защо?</td>
+          <td>„Тича <span style="color:var(--cyan);font-weight:700;">бързо</span>."</td>
+          <td>... (точки)</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🚨 Подлог vs. Допълнение — Най-честата грешка</h2>
+    <div class="box box-red">
+      <strong>Запомни:</strong> Подлогът ИЗВЪРШВА действието. Допълнението ПОЛУЧАВА действието.<br>
+      Подлогът отговаря на „Кой/Какво?" <strong>в ролята на извършител</strong>.
+    </div>
+
+    <h3>Трите стъпки:</h3>
+    <ol class="rl">
+      <li><strong>Намери сказуемото</strong> — намери глагола (действието)</li>
+      <li><strong>Питай „Кой / Какво + [сказуемо]?"</strong> → отговорът е <span class="c-sub">подлогът</span></li>
+      <li><strong>Питай „[Сказуемо] + кого / какво?"</strong> → отговорът е <span class="c-obj">допълнението</span></li>
+    </ol>
+
+    <div class="ex">
+      <strong>„Излезе първият брой на вестника."</strong><br><br>
+      1. Сказуемо = „излезе"<br>
+      2. Кой излезе? → „<span class="c-sub">брой</span>" (<strong>подлог</strong> — дори да е след глагола!)<br>
+      3. Излезе кого/какво? → няма → <em>без допълнение</em>
+    </div>
+    <div class="ex">
+      <strong>„Мария чете книга."</strong><br><br>
+      1. Сказуемо = „чете"<br>
+      2. Кой чете? → „<span class="c-sub">Мария</span>" (подлог)<br>
+      3. Чете какво? → „<span class="c-obj">книга</span>" (допълнение)
+    </div>
+
+    <div class="box box-amber">
+      <strong>Специален случай — неличен глагол:</strong><br>
+      В „Вали.", „Гърми.", „Светкавица." — <strong>няма подлог</strong>!<br>
+      Неличните глаголи не описват действие на конкретно лице/предмет.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Намери частта на изречението</h2>
+    <div id="syn-quiz"></div>
+    <button class="btn btn-pri" onclick="initSynQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ОБОСОБЕНИ ЧАСТИ
+══════════════════════════════════════════════ -->
+<section id="obosob" class="section">
+  <div class="card">
+    <h2>✏️ Обособени части</h2>
+    <div class="box box-blue">
+      <strong>Обособена част</strong> = второстепенна част на изречението, отделена с <strong>запетаи</strong>. Тя е „добавка" — ако я премахнем, изречението остава пълно и правилно.
+    </div>
+
+    <h3>Тест „Премахни я и провери":</h3>
+    <div class="ex">
+      „Момчето, <strong>уморено от игра</strong>, легна да спи."<br><br>
+      → Без нея: „Момчето легна да спи." ✅ — смислово пълно<br>
+      → „Уморено от игра" е <strong>обособена</strong> — огражда се с запетаи
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Вид</th><th>Въпрос</th><th>Пример</th></tr>
+        <tr>
+          <td>Обособено определение</td>
+          <td>Какъв? Кой?</td>
+          <td>„Детето, <strong>радостно и весело</strong>, тичаше."</td>
+        </tr>
+        <tr>
+          <td>Обособено обст. пояснение</td>
+          <td>Кога? Как? Защо?</td>
+          <td>„<strong>Влизайки в стаята</strong>, той видя изненадата."</td>
+        </tr>
+        <tr>
+          <td>Обособено приложение</td>
+          <td>Кой е / кое е (по друг начин)?</td>
+          <td>„Иван, <strong>мой съсед</strong>, дойде."</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📌 Правила за запетаи</h2>
+    <div class="g3">
+      <div class="box box-green" style="margin:0;">
+        <strong>В средата → от двете страни</strong><br><br>
+        „Момчето, <strong>уморено</strong>, легна."<br>
+        ↑ запетая преди и след
+      </div>
+      <div class="box box-green" style="margin:0;">
+        <strong>В началото → само след нея</strong><br><br>
+        „<strong>Уморено</strong>, момчето легна."<br>
+        ↑ запетая само след
+      </div>
+      <div class="box box-green" style="margin:0;">
+        <strong>В края → само преди нея</strong><br><br>
+        „Момчето легна, <strong>уморено</strong>."<br>
+        ↑ запетая само преди
+      </div>
+    </div>
+
+    <div class="box box-amber" style="margin-top:16px;">
+      <strong>Честа грешка:</strong> „като", „макар", „въпреки че" въвеждат подчинени изречения, не обособени части — там важат различни правила за запетаи.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Правилно ли е пунктуирано?</h2>
+    <div id="ob-quiz"></div>
+    <button class="btn btn-pri" onclick="initObQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ПЪЛЕН / КРАТЪК ЧЛЕН
+══════════════════════════════════════════════ -->
+<section id="chlen" class="section">
+  <div class="card">
+    <h2>🔤 Пълен и кратък член</h2>
+    <div class="box box-blue" style="font-size:1.05em;">
+      <strong>Правилото „ТОЙ / НЕГО"</strong><br><br>
+      Замени съществителното мислено:<br>
+      → ако пасва <strong>ТОЙ</strong> → пиши <strong style="color:var(--green);">-ЯТ / -ИЯТ</strong> (пълен член)<br>
+      → ако пасва <strong>НЕГО</strong> → пиши <strong style="color:var(--red);">-Я / -А</strong> (кратък член)
+    </div>
+
+    <div class="g2" style="margin-top:18px;">
+      <div style="background:#f0fdf4;border:2px solid #86efac;border-radius:10px;padding:18px;">
+        <h3 style="color:var(--green);">ТОЙ → Пълен член (-ят/-ият)</h3>
+        <p style="font-size:.88em;color:var(--muted);margin-bottom:12px;">Когато съществителното е <strong>подлог</strong> или именна част на СИС</p>
+        <div class="ex" style="background:#fff;">
+          „<strong>Победителят</strong> се качи."<br>
+          Кой се качи? → ТОЙ → <strong>-ЯТ</strong> ✅
+        </div>
+        <div class="ex" style="background:#fff;">
+          „<strong>Учителят</strong> влезе."<br>
+          Кой влезе? → ТОЙ → <strong>-ЯТ</strong> ✅
+        </div>
+      </div>
+      <div style="background:#fef2f2;border:2px solid #fca5a5;border-radius:10px;padding:18px;">
+        <h3 style="color:var(--red);">НЕГО → Кратък член (-я/-а)</h3>
+        <p style="font-size:.88em;color:var(--muted);margin-bottom:12px;">Когато съществителното е <strong>допълнение</strong> или след предлог</p>
+        <div class="ex" style="background:#fff;">
+          „Видяхме <strong>победителя</strong>."<br>
+          Видяхме кого? → НЕГО → <strong>-Я</strong> ✅
+        </div>
+        <div class="ex" style="background:#fff;">
+          „Дадох го на <strong>учителя</strong>."<br>
+          На кого? → НЕГО (след предлог) → <strong>-Я</strong> ✅
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📋 Таблица с членуване</h2>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Съществително</th><th>Пълен член (ТОЙ)</th><th>Кратък член (НЕГО)</th></tr>
+        <tr><td>ученик</td><td>учени<strong>кът</strong></td><td>учени<strong>ка</strong></td></tr>
+        <tr><td>мъж</td><td>мъ<strong>жът</strong></td><td>мъ<strong>жа</strong></td></tr>
+        <tr><td>герой</td><td>геро<strong>ят</strong></td><td>геро<strong>я</strong></td></tr>
+        <tr><td>победител</td><td>победите<strong>лят</strong></td><td>победите<strong>ля</strong></td></tr>
+        <tr><td>учител</td><td>учите<strong>лят</strong></td><td>учите<strong>ля</strong></td></tr>
+        <tr><td>цар</td><td>ца<strong>рят</strong></td><td>ца<strong>ря</strong></td></tr>
+        <tr><td>крал</td><td>кра<strong>лят</strong></td><td>кра<strong>ля</strong></td></tr>
+        <tr><td>брат</td><td>бра<strong>тът</strong></td><td>бра<strong>та</strong></td></tr>
+        <tr><td>баща</td><td>баща<strong>та</strong></td><td>баща<strong>та</strong> (само 1 форма)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚠️ Специален случай: именна част на СИС</h2>
+    <div class="box box-amber">
+      Именната част на <span class="c-sis">СИС</span> получава <strong>пълен член</strong>, защото се отнася до подлога (→ ТОЙ):
+    </div>
+    <div class="ex">
+      „Моят приятел излезе <strong>победителят</strong>."<br>
+      → „победителят" е именна част на СИС → отнася се до „приятел" (ТОЙ) → пълен член -ЯТ ✅
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Пълен или кратък член?</h2>
+    <div id="ch-quiz"></div>
+    <button class="btn btn-pri" onclick="initChQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ТРАНСФОРМАЦИЯ
+══════════════════════════════════════════════ -->
+<section id="transform" class="section">
+  <div class="card">
+    <h2>🔄 Трансформация на сказуеми</h2>
+    <div class="box box-blue">
+      Превръщаме <span class="c-pgs">ПГС</span> в <span class="c-sgs">СГС</span> като добавяме спомагателен глагол + „да" пред основния глагол.
+    </div>
+
+    <div class="ex" style="font-size:1.1em;text-align:center;">
+      <span class="c-pgs">ПГС: [глагол]</span>  →  <span class="c-sgs">СГС: [спомагателен] + да + [глагол]</span>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:16px;">
+      <table>
+        <tr><th>ПГС (оригинал)</th><th>СГС (трансформиран)</th><th>Спомагателен глагол</th></tr>
+        <tr>
+          <td>„Иван <span class="c-pgs">преподава</span>."</td>
+          <td>„Иван <span class="c-sgs">започна да преподава</span>."</td>
+          <td>започна</td>
+        </tr>
+        <tr>
+          <td>„Децата <span class="c-pgs">играят</span>."</td>
+          <td>„Децата <span class="c-sgs">обичат да играят</span>."</td>
+          <td>обичат</td>
+        </tr>
+        <tr>
+          <td>„Тя <span class="c-pgs">пее</span>."</td>
+          <td>„Тя <span class="c-sgs">иска да пее</span>."</td>
+          <td>иска</td>
+        </tr>
+        <tr>
+          <td>„Те <span class="c-pgs">работят</span>."</td>
+          <td>„Те <span class="c-sgs">продължават да работят</span>."</td>
+          <td>продължават</td>
+        </tr>
+        <tr>
+          <td>„Той <span class="c-pgs">учи</span>."</td>
+          <td>„Той <span class="c-sgs">трябва да учи</span>."</td>
+          <td>трябва</td>
+        </tr>
+        <tr>
+          <td>„Птиците <span class="c-pgs">пеят</span>."</td>
+          <td>„Птиците <span class="c-sgs">спряха да пеят</span>."</td>
+          <td>спряха</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>✏️ Практика: Трансформирай изречението</h2>
+    <p style="color:var(--muted);margin-bottom:16px;font-size:.93em;">Напиши изречението с нов спомагателен глагол, за да получиш СГС.</p>
+    <div id="tr-ex"></div>
+    <button class="btn btn-pri" onclick="initTrEx()" style="margin-top:10px;">🔀 Нови изречения</button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     МИНИ-ТЕСТ
+══════════════════════════════════════════════ -->
+<section id="test" class="section">
+  <div class="card">
+    <h2>📝 Мини-тест — НВО Подготовка</h2>
+    <p style="color:var(--muted);margin-bottom:18px;font-size:.93em;">10 въпроса от всички теми. Отговори на всеки въпрос и виж резултата накрая.</p>
+    <div id="test-body"></div>
+    <div style="text-align:center;margin-top:18px;">
+      <button class="btn btn-pri" onclick="startTest()" id="test-start-btn">▶ Започни теста</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ─────────────────────────────────────────
+   NAVIGATION
+───────────────────────────────────────── */
+function nav(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (el) {
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+  }
+  window.scrollTo(0, 0);
+  // lazy-init quizzes
+  if (id === 'skazuemo'  && !document.querySelector('#sk-quiz  .q-wrap')) initSkQuiz();
+  if (id === 'sintaksis' && !document.querySelector('#syn-quiz .q-wrap')) initSynQuiz();
+  if (id === 'obosob'    && !document.querySelector('#ob-quiz  .q-wrap')) initObQuiz();
+  if (id === 'chlen'     && !document.querySelector('#ch-quiz  .q-wrap')) initChQuiz();
+  if (id === 'transform' && !document.querySelector('#tr-ex    .tr-wrap')) initTrEx();
+}
+
+function highlightNav(id) {
+  const map = { home:0, skazuemo:1, sintaksis:2, obosob:3, chlen:4, transform:5, test:6 };
+  const links = document.querySelectorAll('nav a');
+  links.forEach(a => a.classList.remove('active'));
+  if (map[id] !== undefined) links[map[id]].classList.add('active');
+}
+
+/* ─────────────────────────────────────────
+   GENERIC QUIZ ENGINE
+───────────────────────────────────────── */
+function buildQuiz(containerId, questions) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = '';
+  questions.forEach((q, qi) => {
+    const d = document.createElement('div');
+    d.className = 'q-wrap';
+    d.innerHTML =
+      `<div class="q-text">${qi+1}. ${q.q}</div>` +
+      (q.s ? `<div class="q-sent">${q.s}</div>` : '') +
+      `<div class="opts">${q.opts.map((o,oi) =>
+        `<button class="opt" onclick="pick(this,${oi},${q.ans},'${esc(q.exp)}','${containerId}',${qi})">${o}</button>`
+      ).join('')}</div>` +
+      `<div class="fb" id="fb-${containerId}-${qi}"></div>`;
+    c.appendChild(d);
+  });
+}
+
+function esc(s){ return s.replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
+
+function pick(btn, oi, ans, exp, cid, qi) {
+  const wrap = btn.closest('.q-wrap');
+  wrap.querySelectorAll('.opt').forEach(b => b.disabled = true);
+  const fb = document.getElementById(`fb-${cid}-${qi}`);
+  if (oi === ans) {
+    btn.classList.add('correct');
+    fb.textContent = '✅ Браво! ' + exp;
+    fb.className = 'fb show fb-ok';
+  } else {
+    btn.classList.add('wrong');
+    wrap.querySelectorAll('.opt')[ans].classList.add('correct');
+    fb.textContent = '❌ Грешка. ' + exp;
+    fb.className = 'fb show fb-err';
+  }
+}
+
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-.5); }
+
+/* ─────────────────────────────────────────
+   СКАЗУЕМО QUIZ DATA
+───────────────────────────────────────── */
+const skData = [
+  { q:'Определи вида на сказуемото:',
+    s:'„Децата <u>почнаха да играят</u> на двора."',
+    opts:['ПГС','СГС','СИС'], ans:1,
+    exp:'"Почнаха" е спомагателен + "да играят" = да-конструкция → СГС.' },
+  { q:'Определи вида на сказуемото:',
+    s:'„Дядото <u>бе дошъл</u> рано."',
+    opts:['ПГС','СГС','СИС'], ans:0,
+    exp:'"Бе дошъл" е минало предварително — сложна форма на един глагол → ПГС.' },
+  { q:'Определи вида на сказуемото:',
+    s:'„Тя <u>беше уморена</u> след дългия ден."',
+    opts:['ПГС','СГС','СИС'], ans:2,
+    exp:'"Беше" = форма на "съм" + "уморена" = прилагателно → СИС.' },
+  { q:'Определи вида на сказуемото:',
+    s:'„Той <u>иска да стане</u> лекар."',
+    opts:['ПГС','СГС','СИС'], ans:1,
+    exp:'"Иска" = спомагателен + "да стане" = да-конструкция → СГС.' },
+  { q:'Определи вида на сказуемото:',
+    s:'„Брат ми <u>се върна</u> от училище."',
+    opts:['ПГС','СГС','СИС'], ans:0,
+    exp:'"Се върна" е възвратен глагол — "се" е частица → ПГС.' },
+  { q:'Определи вида на сказуемото:',
+    s:'„Момичето <u>стана отличничка</u>."',
+    opts:['ПГС','СГС','СИС'], ans:2,
+    exp:'"Стана" = синоним на "съм" + "отличничка" = съществително → СИС.' },
+  { q:'Кое от следните е СГС?',
+    s:'',
+    opts:['"беше дошъл"','"обича да пее"','"беше тъжен"','"се усмихна"'], ans:1,
+    exp:'"Обича" (спомагателен) + "да пее" (да-конструкция) → СГС.' },
+  { q:'Определи вида на сказуемото:',
+    s:'„Той <u>продължава да тича</u> всеки ден."',
+    opts:['ПГС','СГС','СИС'], ans:1,
+    exp:'"Продължава" (показва продължаване) + "да тича" → СГС.' },
+  { q:'Определи вида на сказуемото:',
+    s:'„Небето <u>беше ясно синьо</u>."',
+    opts:['ПГС','СГС','СИС'], ans:2,
+    exp:'"Беше" = форма на "съм" + "ясно синьо" = прилагателно → СИС.' },
+  { q:'„Ще дойде" е...',
+    s:'',
+    opts:['ПГС — бъдеще','СГС — защото "ще" е частица','СИС'],ans:0,
+    exp:'"Ще дойде" е бъдеще време — сложна форма на един глагол → ПГС.' }
+];
+
+function initSkQuiz(){ buildQuiz('sk-quiz', shuffle(skData).slice(0,5)); }
+
+/* ─────────────────────────────────────────
+   СИНТАКТИЧЕН РАЗБОР QUIZ DATA
+───────────────────────────────────────── */
+const synData = [
+  { q:'В изречението — коя дума е подлогът?',
+    s:'„Излезе първият брой на вестника."',
+    opts:['излезе','брой','вестника'], ans:1,
+    exp:'Кой излезе? → "брой" е подлогът (дори да е след глагола).' },
+  { q:'Коя е синтактичната функция на подчертаната дума?',
+    s:'„Мария чете <u>книга</u>."',
+    opts:['Подлог','Сказуемо','Допълнение'], ans:2,
+    exp:'Чете КАКВО? → "книга" е допълнение.' },
+  { q:'Коя е синтактичната функция на подчертаната дума?',
+    s:'„<u>Бързото</u> куче избяга."',
+    opts:['Определение','Допълнение','Подлог'], ans:0,
+    exp:'"Бързото" отговаря на КАКЪВ? → определение на подлога "куче".' },
+  { q:'Коя е синтактичната функция на подчертаната дума?',
+    s:'„Той тича <u>бързо</u>."',
+    opts:['Допълнение','Обстоятелствено пояснение','Определение'], ans:1,
+    exp:'"Бързо" отговаря на КАК? → обстоятелствено пояснение за начин.' },
+  { q:'Кой е подлогът в изречението?',
+    s:'„Учителят обясни задачата."',
+    opts:['обясни','учителят','задачата'], ans:1,
+    exp:'Кой обясни? → "учителят" е подлогът.' },
+  { q:'Коя дума е допълнение?',
+    s:'„Директорът похвали ученика."',
+    opts:['директорът','похвали','ученика'], ans:2,
+    exp:'Похвали КОГО? → "ученика" е допълнение.' },
+  { q:'Кой е подлогът?',
+    s:'„В парка тичаха деца."',
+    opts:['парка','тичаха','деца'], ans:2,
+    exp:'Кой тичаше? → "деца" е подлогът.' },
+  { q:'В изречението има ли подлог?',
+    s:'„Вали силен дъжд."',
+    opts:['Да, "дъжд" е подлогът','Да, "вали" е подлогът','Не, глаголът е безличен → без подлог'], ans:2,
+    exp:'"Вали" е безличен (неличен) глагол — не описва действие на конкретно лице → без подлог.' }
+];
+
+function initSynQuiz(){ buildQuiz('syn-quiz', shuffle(synData).slice(0,5)); }
+
+/* ─────────────────────────────────────────
+   ОБОСОБЕНИ ЧАСТИ QUIZ DATA
+───────────────────────────────────────── */
+const obData = [
+  { q:'Кое изречение е пунктуационно правилно?',
+    s:'',
+    opts:['"Детето уморено от игра легна."','"Детето, уморено от игра, легна."','"Детето, уморено от игра легна."'], ans:1,
+    exp:'"Уморено от игра" е обособена в средата → запетаи от двете страни.' },
+  { q:'Трябва ли запетая? Ако да — къде?',
+    s:'„Влизайки в стаята той видя изненадата."',
+    opts:['Без запетая','Запетая след "стаята"','Запетая след "той"'], ans:1,
+    exp:'"Влизайки в стаята" е обособено обстоятелствено пояснение в началото → запетая след него.' },
+  { q:'Каква е обособената част?',
+    s:'„Иван, мой съсед, е добър човек."',
+    opts:['Обособено определение','Обособено приложение','Обособено обст. пояснение'], ans:1,
+    exp:'"Мой съсед" е приложение — назовава Иван по друг начин.' },
+  { q:'Кое изречение е ПРАВИЛНО пунктуирано?',
+    s:'',
+    opts:['"Момичето радостно и весело, тичаше."','"Момичето, радостно и весело тичаше."','"Момичето, радостно и весело, тичаше."'], ans:2,
+    exp:'"Радостно и весело" е обособено определение в средата → запетаи от двете страни.' },
+  { q:'Обособена ли е подчертаната част?',
+    s:'„Уморено, момчето седна на пейката."',
+    opts:['Да, обособена е → запетая след нея е правилна','Не, без запетая','Запетая преди нея'], ans:0,
+    exp:'"Уморено" е обособено определение в началото → запетая след него е правилна.' },
+  { q:'Кое изречение е ГРЕШНО пунктуирано?',
+    s:'',
+    opts:['"Той, уморен, легна."','"Уморен, той легна."','"Той легна уморен."'], ans:2,
+    exp:'"Уморен" в края е обособена → трябва запетая: "Той легна, уморен."' }
+];
+
+function initObQuiz(){ buildQuiz('ob-quiz', shuffle(obData).slice(0,4)); }
+
+/* ─────────────────────────────────────────
+   ПЪЛЕН / КРАТЪК ЧЛЕН QUIZ DATA
+───────────────────────────────────────── */
+const chData = [
+  { q:'Попълни правилно:',
+    s:'„___ победи в състезанието."',
+    opts:['Победителят','Победителя'], ans:0,
+    exp:'Кой победи? → ТОЙ → подлог → пълен член -ЯТ.' },
+  { q:'Попълни правилно:',
+    s:'„Поздравиха ___."',
+    opts:['победителят','победителя'], ans:1,
+    exp:'Поздравиха КОГО? → НЕГО → допълнение → кратък член -Я.' },
+  { q:'Попълни правилно:',
+    s:'„___ влезе в стаята."',
+    opts:['Учителят','Учителя'], ans:0,
+    exp:'Кой влезе? → ТОЙ → подлог → пълен член -ЯТ.' },
+  { q:'Попълни правилно:',
+    s:'„Говорих с ___."',
+    opts:['учителят','учителя'], ans:1,
+    exp:'С КОГО? → НЕГО (след предлог) → кратък член -Я.' },
+  { q:'Попълни правилно:',
+    s:'„Моят приятел стана ___."',
+    opts:['капитанът','капитана'], ans:0,
+    exp:'"Капитанът" е именна част на СИС → отнася се до подлога (ТОЙ) → пълен член -ЯТ.' },
+  { q:'Попълни правилно:',
+    s:'„Видях ___ на пазара."',
+    opts:['мъжът','мъжа'], ans:1,
+    exp:'Видях КОГО? → НЕГО → допълнение → кратък член -А.' },
+  { q:'Попълни правилно:',
+    s:'„___ се усмихна."',
+    opts:['Героят','Героя'], ans:0,
+    exp:'Кой се усмихна? → ТОЙ → подлог → пълен член -ЯТ.' },
+  { q:'Попълни правилно:',
+    s:'„Разказа за ___."',
+    opts:['героят','героя'], ans:1,
+    exp:'За КОГО? → НЕГО (след предлог) → кратък член -Я.' }
+];
+
+function initChQuiz(){ buildQuiz('ch-quiz', shuffle(chData).slice(0,6)); }
+
+/* ─────────────────────────────────────────
+   ТРАНСФОРМАЦИЯ EXERCISES
+───────────────────────────────────────── */
+const trData = [
+  { orig:'Мария преподава математика.',
+    hint:'Опции: започна / продължава / иска / обича',
+    exs:['Мария започна да преподава математика.','Мария иска да преподава математика.','Мария обича да преподава математика.'] },
+  { orig:'Децата играят на двора.',
+    hint:'Опции: обичат / продължават / искат / спряха',
+    exs:['Децата обичат да играят на двора.','Децата продължават да играят на двора.','Децата спряха да играят на двора.'] },
+  { orig:'Той учи всеки ден.',
+    hint:'Опции: трябва / иска / може / обича',
+    exs:['Той трябва да учи всеки ден.','Той иска да учи всеки ден.','Той обича да учи всеки ден.'] },
+  { orig:'Птиците пеят сутринта.',
+    hint:'Опции: обичат / започват / продължават',
+    exs:['Птиците обичат да пеят сутринта.','Птиците започват да пеят сутринта.'] },
+  { orig:'Тя чете книги.',
+    hint:'Опции: иска / обича / продължава / трябва',
+    exs:['Тя обича да чете книги.','Тя иска да чете книги.','Тя трябва да чете книги.'] },
+  { orig:'Момчетата тичат в парка.',
+    hint:'Опции: спряха / продължават / обичат / могат',
+    exs:['Момчетата спряха да тичат в парка.','Момчетата продължават да тичат в парка.'] },
+  { orig:'Дядо разказва приказки.',
+    hint:'Опции: обича / започна / продължава / иска',
+    exs:['Дядо обича да разказва приказки.','Дядо започна да разказва приказки.'] },
+  { orig:'Котката спи на дивана.',
+    hint:'Опции: обича / продължава / иска',
+    exs:['Котката обича да спи на дивана.','Котката продължава да спи на дивана.'] }
+];
+
+function initTrEx() {
+  const c = document.getElementById('tr-ex');
+  c.innerHTML = '';
+  shuffle(trData).slice(0,4).forEach((item, i) => {
+    const d = document.createElement('div');
+    d.className = 'tr-wrap';
+    const exsJson = JSON.stringify(item.exs);
+    d.innerHTML =
+      `<div style="font-weight:600;margin-bottom:6px;">Изречение ${i+1}</div>` +
+      `<div class="ex" style="margin-bottom:10px;">&bdquo;${item.orig}&ldquo;</div>` +
+      `<div style="font-size:.83em;color:var(--muted);margin-bottom:6px;">${item.hint}</div>` +
+      `<input type="text" class="tr-input" placeholder="Напиши трансформираното изречение тук..."/>` +
+      `<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+         <button class="btn btn-pri" style="font-size:.83em;padding:7px 14px;" onclick="checkTr(this,'${exsJson.replace(/"/g,'&quot;').replace(/'/g,"\\'")}')">Провери</button>
+         <button class="btn btn-sec" style="font-size:.83em;padding:7px 14px;" onclick="showTrAns(this,'${exsJson.replace(/"/g,'&quot;').replace(/'/g,"\\'")}')">Покажи примери</button>
+       </div>` +
+      `<div class="fb" style="margin-top:8px;"></div>`;
+    c.appendChild(d);
+  });
+}
+
+function checkTr(btn, exsJson) {
+  const d   = btn.closest('.tr-wrap');
+  const val = d.querySelector('input').value.trim();
+  const fb  = d.querySelector('.fb');
+  if (!val) { fb.textContent='⚠️ Напиши изречение.'; fb.className='fb show fb-info'; return; }
+  const ok  = /\bда\s+\w/.test(val);
+  if (ok) { fb.textContent='✅ Отлично! Изречението съдържа "да + глагол" → правилна да-конструкция.'; fb.className='fb show fb-ok'; }
+  else    { fb.textContent='❌ Провери — трябва "да + глагол" след спомагателния глагол. Пример: "иска ДА учи".'; fb.className='fb show fb-err'; }
+}
+
+function showTrAns(btn, exsJson) {
+  const d  = btn.closest('.tr-wrap');
+  const fb = d.querySelector('.fb');
+  const exs = JSON.parse(exsJson);
+  fb.innerHTML = '<strong>Примерни отговори:</strong><br>' + exs.map(e=>`• &bdquo;${e}&ldquo;`).join('<br>');
+  fb.className = 'fb show fb-info';
+}
+
+/* ─────────────────────────────────────────
+   МИНИ-ТЕСТ
+───────────────────────────────────────── */
+const testPool = [
+  { q:'Кое е Съставно глаголно сказуемо (СГС)?',
+    opts:['беше дошъл','иска да учи','беше уморен','се върна'], ans:1,
+    exp:'"Иска да учи" = спомагателен + да-конструкция → СГС.' },
+  { q:'„Бе спечелил" е...',
+    opts:['СИС','СГС','ПГС'], ans:2,
+    exp:'Минало предварително = сложна форма на един глагол → ПГС.' },
+  { q:'В „Излезе първият брой" — кой е подлогът?',
+    opts:['излезе','брой','вестника'], ans:1,
+    exp:'Кой излезе? → "брой" е подлогът.' },
+  { q:'Попълни: „___ победи в конкурса."',
+    opts:['Победителят','Победителя'], ans:0,
+    exp:'Подлог → ТОЙ → пълен член -ЯТ.' },
+  { q:'Попълни: „Видяха ___."',
+    opts:['победителят','победителя'], ans:1,
+    exp:'Допълнение → НЕГО → кратък член -Я.' },
+  { q:'Кое изречение е правилно пунктуирано?',
+    opts:['"Момчето уморено, легна."','"Момчето, уморено легна."','"Момчето, уморено, легна."'], ans:2,
+    exp:'Обособена в средата → запетаи от двете страни.' },
+  { q:'„Беше русолик" е...',
+    opts:['ПГС','СГС','СИС'], ans:2,
+    exp:'"Беше" = форма на "съм" + "русолик" = прилагателно → СИС.' },
+  { q:'Обособената част „мой приятел" в „Иван, мой приятел, дойде." е...',
+    opts:['Обособено определение','Обособено приложение','Обособено обст. пояснение'], ans:1,
+    exp:'"Мой приятел" е приложение — назовава Иван по друг начин.' },
+  { q:'Кой е подлогът в „Децата четат книга."?',
+    opts:['децата','четат','книга'], ans:0,
+    exp:'Кой чете? → "децата" е подлогът.' },
+  { q:'„Почнаха да правят" е...',
+    opts:['ПГС','СГС','СИС'], ans:1,
+    exp:'"Почнаха" (спомагателен) + "да правят" (да-конструкция) → СГС.' },
+  { q:'Попълни: „Говорих с ___."',
+    opts:['учителят','учителя'], ans:1,
+    exp:'След предлог → НЕГО → кратък член -Я.' },
+  { q:'Трябва ли запетая? „Влизайки в стаята той видя изненадата."',
+    opts:['Не','Да, след "стаята"','Да, след "той"'], ans:1,
+    exp:'"Влизайки в стаята" е обособено в началото → запетая след него.' }
+];
+
+let tScore=0, tDone=0, tTotal=0;
+
+function startTest() {
+  document.getElementById('test-start-btn').style.display='none';
+  tScore=0; tDone=0;
+  const qs = shuffle(testPool).slice(0,10);
+  tTotal = qs.length;
+  const body = document.getElementById('test-body');
+  body.innerHTML =
+    `<div style="display:flex;justify-content:space-between;font-size:.88em;color:var(--muted);margin-bottom:4px;">
+       <span>Прогрес</span><span id="t-prog-txt">0 / ${tTotal}</span>
+     </div>
+     <div class="prog-bar"><div class="prog-fill" id="t-prog" style="width:0%"></div></div>`;
+
+  qs.forEach((q, qi) => {
+    const d = document.createElement('div');
+    d.className = 'q-wrap';
+    d.innerHTML =
+      `<div class="q-text">${qi+1}. ${q.q}</div>` +
+      (q.s ? `<div class="q-sent">${q.s}</div>` : '') +
+      `<div class="opts">${q.opts.map((o,oi) =>
+        `<button class="opt" onclick="testPick(this,${oi},${q.ans},'${esc(q.exp)}',${qi},${tTotal})">${o}</button>`
+      ).join('')}</div>` +
+      `<div class="fb" id="t-fb-${qi}"></div>`;
+    body.appendChild(d);
+  });
+}
+
+function testPick(btn, oi, ans, exp, qi, total) {
+  const wrap = btn.closest('.q-wrap');
+  if (wrap.querySelector('.opt:disabled')) return;
+  wrap.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const fb = document.getElementById(`t-fb-${qi}`);
+  tDone++;
+  if (oi===ans){ tScore++; btn.classList.add('correct'); fb.textContent='✅ '+exp; fb.className='fb show fb-ok'; }
+  else { btn.classList.add('wrong'); wrap.querySelectorAll('.opt')[ans].classList.add('correct'); fb.textContent='❌ '+exp; fb.className='fb show fb-err'; }
+  document.getElementById('t-prog-txt').textContent=`${tDone} / ${total}`;
+  document.getElementById('t-prog').style.width=`${(tDone/total)*100}%`;
+  if (tDone===total) setTimeout(()=>showScore(total),400);
+}
+
+function showScore(total) {
+  const body = document.getElementById('test-body');
+  const pct  = Math.round(tScore/total*100);
+  let ico, msg;
+  if      (pct>=90){ ico='🏆'; msg='Отличен резултат! Готов за НВО!'; }
+  else if (pct>=70){ ico='😊'; msg='Добре! Още малко практика и ще си перфектен!'; }
+  else if (pct>=50){ ico='💪'; msg='Не се отказвай! Прегледай темите отново.'; }
+  else             { ico='📚'; msg='Върни се към теорията — ще стане!'; }
+  const sd = document.createElement('div');
+  sd.className='score-box';
+  sd.innerHTML=`<div style="font-size:2.5em;">${ico}</div>
+    <div class="score-num">${tScore} / ${total}</div>
+    <div style="font-size:1.15em;margin:6px 0;">${pct}%</div>
+    <div style="opacity:.9;">${msg}</div>
+    <button class="btn btn-whi" style="margin-top:18px;"
+      onclick="document.getElementById('test-body').innerHTML='';document.getElementById('test-start-btn').style.display='inline-block';">
+      🔄 Опитай отново
+    </button>`;
+  body.appendChild(sd);
+}
+</script>
+</body>
+</html>

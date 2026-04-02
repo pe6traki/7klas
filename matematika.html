@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>НВО Подготовка — Математика 7. клас</title>
+<style>
+:root{
+  --blue:   #0891b2;
+  --blue-d: #0e7490;
+  --green:  #059669;
+  --amber:  #d97706;
+  --red:    #dc2626;
+  --purple: #7c3aed;
+  --teal:   #0d9488;
+  --bg:     #f0f9ff;
+  --card:   #ffffff;
+  --text:   #0c1a2e;
+  --muted:  #64748b;
+  --border: #e0f2fe;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;}
+
+/* ── HEADER ─────────────────── */
+header{
+  background:linear-gradient(135deg,#0891b2 0%,#0e7490 100%);
+  color:#fff;position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(0,0,0,.25);
+}
+.h-inner{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:12px;}
+.h-icon{font-size:2em;}
+.h-title h1{font-size:1.35em;font-weight:700;}
+.h-title p{font-size:.82em;opacity:.85;}
+
+/* ── NAV ────────────────────── */
+nav{background:rgba(0,0,0,.18);overflow-x:auto;}
+nav ul{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;list-style:none;gap:2px;white-space:nowrap;}
+nav a{display:block;padding:9px 13px;color:rgba(255,255,255,.82);text-decoration:none;font-size:.86em;border-radius:6px 6px 0 0;transition:all .2s;}
+nav a:hover{background:rgba(255,255,255,.18);color:#fff;}
+nav a.active{background:#fff;color:var(--blue);font-weight:700;}
+
+/* ── MAIN ───────────────────── */
+main{max-width:1200px;margin:0 auto;padding:28px 20px;}
+.section{display:none;}.section.active{display:block;}
+
+/* ── CARD ───────────────────── */
+.card{background:var(--card);border-radius:14px;padding:24px;margin-bottom:22px;box-shadow:0 1px 4px rgba(0,0,0,.09);border:1px solid var(--border);}
+.card h2{font-size:1.35em;color:var(--blue);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border);}
+.card h3{font-size:1.05em;margin:16px 0 8px;}
+
+/* ── CALLOUTS ───────────────── */
+.box{padding:14px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:.95em;}
+.box-blue  {background:#e0f2fe;border-left:4px solid var(--blue);}
+.box-green {background:#f0fdf4;border-left:4px solid var(--green);}
+.box-amber {background:#fffbeb;border-left:4px solid var(--amber);}
+.box-red   {background:#fef2f2;border-left:4px solid var(--red);}
+.box-purple{background:#faf5ff;border-left:4px solid var(--purple);}
+
+/* ── FORMULA BOX ────────────── */
+.fml-card{
+  background:#f0f9ff;border:2px solid var(--blue);
+  border-radius:10px;padding:14px 18px;margin:10px 0;
+  text-align:center;
+}
+.fml-card .fml{font-size:1.15em;font-weight:700;color:#0c4a6e;letter-spacing:.02em;}
+.fml-card .fml-label{font-size:.8em;color:var(--muted);margin-top:4px;}
+
+.fml-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0;}
+
+/* ── EXAMPLE ────────────────── */
+.ex{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:14px;margin:10px 0;}
+.step{counter-increment:steps;margin:6px 0;padding-left:22px;position:relative;font-size:.93em;}
+.step::before{content:counter(steps);position:absolute;left:0;font-weight:700;color:var(--blue);}
+.steps{counter-reset:steps;}
+
+/* ── TABLE ──────────────────── */
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:.93em;}
+th{background:var(--blue);color:#fff;padding:11px 14px;text-align:left;}
+td{padding:9px 14px;border-bottom:1px solid var(--border);}
+tr:nth-child(even) td{background:#f0f9ff;}
+tr:hover td{background:#e0f2fe;}
+
+/* ── GRID ───────────────────── */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+
+/* ── HOME CARDS ─────────────── */
+.tc{background:#fff;border-radius:12px;padding:20px;cursor:pointer;border:2px solid var(--border);transition:all .2s;text-align:center;}
+.tc:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 4px 14px rgba(8,145,178,.18);}
+.tc .ico{font-size:2.2em;margin-bottom:6px;}
+.tc h3{font-size:.95em;color:var(--blue);}
+.tc p{font-size:.8em;color:var(--muted);margin-top:4px;}
+
+/* ── HERO ───────────────────── */
+.hero{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;border-radius:16px;padding:36px;margin-bottom:28px;text-align:center;}
+.hero h2{font-size:1.9em;margin-bottom:10px;}
+.hero p{font-size:1.05em;opacity:.92;max-width:600px;margin:0 auto 22px;}
+
+/* ── SVG FIGURES ────────────── */
+.fig-wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:14px 0;}
+.fig{text-align:center;}
+.fig svg{max-width:180px;}
+.fig p{font-size:.8em;color:var(--muted);margin-top:4px;}
+
+/* ── BUTTONS ────────────────── */
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;font-size:.93em;cursor:pointer;border:none;font-family:inherit;transition:all .2s;font-weight:600;}
+.btn-pri{background:var(--blue);color:#fff;}
+.btn-pri:hover{background:var(--blue-d);}
+.btn-whi{background:#fff;color:var(--blue);}
+.btn-whi:hover{background:#e0f2fe;}
+
+/* ── QUIZ ───────────────────── */
+.q-wrap{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:14px;}
+.q-wrap .q-text{font-size:1.02em;font-weight:600;margin-bottom:14px;}
+.q-sent{font-style:italic;font-size:1.05em;background:#f0f9ff;padding:10px 14px;border-radius:6px;margin-bottom:14px;border-left:3px solid var(--amber);}
+.opts{display:grid;gap:7px;}
+.opt{background:#fff;border:2px solid var(--border);border-radius:8px;padding:9px 14px;cursor:pointer;text-align:left;font-size:.93em;transition:all .2s;font-family:inherit;}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#e0f2fe;}
+.opt.correct{background:#f0fdf4;border-color:var(--green);color:#166534;}
+.opt.wrong{background:#fef2f2;border-color:var(--red);color:#991b1b;}
+.fb{margin-top:10px;padding:9px 13px;border-radius:6px;font-size:.88em;display:none;}
+.fb.show{display:block;}
+.fb-ok  {background:#f0fdf4;color:#166534;border:1px solid #86efac;}
+.fb-err {background:#fef2f2;color:#991b1b;border:1px solid #fca5a5;}
+.fb-info{background:#e0f2fe;color:#0c4a6e;border:1px solid #7dd3fc;}
+
+/* ── PROGRESS / SCORE ────────── */
+.prog-bar{background:var(--border);border-radius:99px;height:8px;overflow:hidden;margin:10px 0;}
+.prog-fill{background:var(--green);height:100%;transition:width .5s;}
+.score-box{text-align:center;padding:28px;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;border-radius:14px;margin-top:22px;}
+.score-num{font-size:3em;font-weight:700;}
+
+/* ── BADGE ──────────────────── */
+.badge{display:inline-block;padding:1px 7px;border-radius:99px;font-size:.72em;font-weight:700;margin-left:4px;background:#fce7f3;color:#9d174d;vertical-align:middle;}
+
+ul.rl,ol.rl{padding-left:22px;}
+ul.rl li,ol.rl li{margin-bottom:7px;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-thumb{background:#bae6fd;border-radius:3px;}
+@media(max-width:680px){main{padding:12px;}.hero{padding:22px;}.hero h2{font-size:1.4em;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-inner">
+    <a href="index.html" style="color:rgba(255,255,255,.75);text-decoration:none;font-size:.85em;white-space:nowrap;padding:6px 12px;border:1px solid rgba(255,255,255,.35);border-radius:6px;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='transparent'">← Начало</a>
+    <div class="h-icon">📐</div>
+    <div class="h-title">
+      <h1>НВО Подготовка — Математика</h1>
+      <p>7. клас · Теория · Формули · Практика</p>
+    </div>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#" class="active" onclick="nav('home',this)">🏠 Начало</a></li>
+      <li><a href="#" onclick="nav('chisla',this)">🔢 Числа</a></li>
+      <li><a href="#" onclick="nav('algebra',this)">📐 Алгебра<span class="badge">Важно!</span></a></li>
+      <li><a href="#" onclick="nav('uravneniya',this)">⚖️ Уравнения</a></li>
+      <li><a href="#" onclick="nav('funkcii',this)">📈 Функции</a></li>
+      <li><a href="#" onclick="nav('geometriya',this)">📏 Геометрия<span class="badge">Важно!</span></a></li>
+      <li><a href="#" onclick="nav('zadachi',this)">📝 Задачи</a></li>
+      <li><a href="#" onclick="nav('test',this)">🧪 Мини-тест</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<!-- ══════════ НАЧАЛО ══════════ -->
+<section id="home" class="section active">
+  <div class="hero">
+    <h2>Математика за НВО 💪</h2>
+    <p>Всички формули, методи и типове задачи, които ще срещнеш на изпита. Теория + примери + упражнения.</p>
+    <button class="btn btn-whi" onclick="nav('test',null);highlightNav('test')">Започни мини-тест →</button>
+  </div>
+
+  <div class="card" style="margin-bottom:22px;">
+    <h2>📋 Формули — бърза справка</h2>
+    <h3 style="color:var(--purple);">Формули за съкратено умножение</h3>
+    <div class="fml-grid">
+      <div class="fml-card"><div class="fml">(a+b)² = a² + 2ab + b²</div></div>
+      <div class="fml-card"><div class="fml">(a−b)² = a² − 2ab + b²</div></div>
+      <div class="fml-card"><div class="fml">(a+b)(a−b) = a² − b²</div></div>
+    </div>
+    <h3 style="color:var(--blue);margin-top:16px;">Геометрия</h3>
+    <div class="fml-grid">
+      <div class="fml-card"><div class="fml">S<sub>△</sub> = a·h / 2</div><div class="fml-label">Лице на триъгълник</div></div>
+      <div class="fml-card"><div class="fml">a² + b² = c²</div><div class="fml-label">Питагорова теорема</div></div>
+      <div class="fml-card"><div class="fml">S<sub>трапец</sub> = (a+c)·h / 2</div><div class="fml-label">Лице на трапец</div></div>
+      <div class="fml-card"><div class="fml">S<sub>кръг</sub> = π·r²</div><div class="fml-label">Лице на кръг</div></div>
+      <div class="fml-card"><div class="fml">C = 2·π·r</div><div class="fml-label">Обиколка на окръжност</div></div>
+      <div class="fml-card"><div class="fml">S<sub>ромб</sub> = d₁·d₂ / 2</div><div class="fml-label">Лице на ромб</div></div>
+    </div>
+    <h3 style="color:var(--green);margin-top:16px;">Текстови задачи</h3>
+    <div class="fml-grid">
+      <div class="fml-card"><div class="fml">S = v · t</div><div class="fml-label">Движение</div></div>
+      <div class="fml-card"><div class="fml">A = P · t</div><div class="fml-label">Работа</div></div>
+      <div class="fml-card"><div class="fml">L = K · p · t / 100</div><div class="fml-label">Лихва</div></div>
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="tc" onclick="nav('chisla',null);highlightNav('chisla')"><div class="ico">🔢</div><h3>Числа</h3><p>Степени, корени, модул</p></div>
+    <div class="tc" onclick="nav('algebra',null);highlightNav('algebra')"><div class="ico">📐</div><h3>Алгебра</h3><p>Формули, разлагане, дроби</p></div>
+    <div class="tc" onclick="nav('uravneniya',null);highlightNav('uravneniya')"><div class="ico">⚖️</div><h3>Уравнения</h3><p>Линейни, системи, неравенства</p></div>
+    <div class="tc" onclick="nav('funkcii',null);highlightNav('funkcii')"><div class="ico">📈</div><h3>Функции</h3><p>Линейна функция, пропорционалност</p></div>
+    <div class="tc" onclick="nav('geometriya',null);highlightNav('geometriya')"><div class="ico">📏</div><h3>Геометрия</h3><p>Триъгълник, четириъгълници, кръг</p></div>
+    <div class="tc" onclick="nav('zadachi',null);highlightNav('zadachi')"><div class="ico">📝</div><h3>Задачи</h3><p>Движение, работа, лихви, проценти</p></div>
+    <div class="tc" onclick="nav('test',null);highlightNav('test')"><div class="ico">🧪</div><h3>Мини-тест</h3><p>12 въпроса от всички теми</p></div>
+  </div>
+
+  <div class="card" style="margin-top:22px;">
+    <h2>⚠️ Най-честите грешки на НВО</h2>
+    <div class="g2">
+      <div class="box box-amber">
+        <strong>(a−b)² ≠ a² − b²</strong><br><br>
+        Правилно: (a−b)² = a² <strong>− 2ab</strong> + b²<br>
+        Членът 2ab постоянно се пропуска!
+      </div>
+      <div class="box box-amber">
+        <strong>При неравенство: обърни знака!</strong><br><br>
+        −2x &lt; 4 → x <strong>&gt;</strong> −2<br>
+        При умножение/деление с <strong>отрицателно число</strong> знакът се обръща.
+      </div>
+      <div class="box box-amber">
+        <strong>Хипотенуза vs. катет</strong><br><br>
+        c² = a² + b² → хипотенузата <strong>c</strong> е срещу правия ъгъл.<br>
+        Не слагай a или b за c!
+      </div>
+      <div class="box box-amber">
+        <strong>Лице vs. Периметър</strong><br><br>
+        Периметър = <strong>сума на страните</strong> (линейна мярка)<br>
+        Лице = <strong>покрита повърхност</strong> (квадратна мярка)
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ЧИСЛА ══════════ -->
+<section id="chisla" class="section">
+  <div class="card">
+    <h2>🔢 Рационални числа, степени и корени</h2>
+    <div class="box box-blue">
+      <strong>Рационално число</strong> = число от вида p/q, където p и q са цели числа, q ≠ 0. Включват: цели числа, дроби, крайни и периодични десетични дроби.
+    </div>
+    <div class="g2" style="margin-top:14px;">
+      <div>
+        <h3>Наредба на рационалните числа</h3>
+        <div class="ex">
+          По числова ос: по-вдясно = по-голямо<br><br>
+          −1/4 &gt; −1/3 (защото −0.25 &gt; −0.333...)<br>
+          Внимание: при отрицателни числа <strong>по-малкият модул → по-голямо число</strong>
+        </div>
+      </div>
+      <div>
+        <h3>Модул (абсолютна стойност)</h3>
+        <div class="fml-card">
+          <div class="fml">|a| = a, ако a ≥ 0</div>
+          <div class="fml-label">|5| = 5</div>
+        </div>
+        <div class="fml-card">
+          <div class="fml">|a| = −a, ако a &lt; 0</div>
+          <div class="fml-label">|−5| = 5</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚡ Степени</h2>
+    <div class="box box-blue">
+      a<sup>n</sup> = a · a · a · ... · a &nbsp;(n пъти) &nbsp;&nbsp; при a ≠ 0
+    </div>
+    <div class="fml-grid">
+      <div class="fml-card"><div class="fml">a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup></div><div class="fml-label">Умножение на степени</div></div>
+      <div class="fml-card"><div class="fml">a<sup>m</sup> / a<sup>n</sup> = a<sup>m−n</sup></div><div class="fml-label">Деление на степени</div></div>
+      <div class="fml-card"><div class="fml">(a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup></div><div class="fml-label">Степен на степен</div></div>
+      <div class="fml-card"><div class="fml">a<sup>0</sup> = 1</div><div class="fml-label">Нулева степен (a ≠ 0)</div></div>
+      <div class="fml-card"><div class="fml">a<sup>−n</sup> = 1 / a<sup>n</sup></div><div class="fml-label">Отрицателен показател</div></div>
+      <div class="fml-card"><div class="fml">(−a)<sup>четно</sup> &gt; 0</div><div class="fml-label">(−3)² = 9 (положително!)</div></div>
+    </div>
+    <div class="box box-amber">
+      <strong>Внимание:</strong> (−3)² = 9, но −3² = −9 (само 3 е на квадрат, после се прибавя минус)
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>√ Квадратен корен</h2>
+    <div class="fml-grid">
+      <div class="fml-card"><div class="fml">√a · √b = √(a·b)</div><div class="fml-label">√4 · √9 = √36 = 6</div></div>
+      <div class="fml-card"><div class="fml">√a / √b = √(a/b)</div><div class="fml-label">√12 / √3 = √4 = 2</div></div>
+      <div class="fml-card"><div class="fml">(√a)² = a</div><div class="fml-label">(√7)² = 7</div></div>
+      <div class="fml-card"><div class="fml">√(a²) = |a|</div><div class="fml-label">√9 = 3 (не −3!)</div></div>
+    </div>
+    <div class="box box-blue">
+      <strong>Квадратен корен е дефиниран само за a ≥ 0.</strong> Резултатът е винаги ≥ 0.
+    </div>
+    <h3>Примери:</h3>
+    <div class="ex">
+      √144 = 12 &nbsp;·&nbsp; √12 · √3 = √36 = 6 &nbsp;·&nbsp; √75/√3 = √25 = 5<br>
+      √(16/25) = 4/5 &nbsp;·&nbsp; 2⁻³ = 1/2³ = 1/8
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Числа и степени</h2>
+    <div id="ch-quiz"></div>
+    <button class="btn btn-pri" onclick="initChQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══════════ АЛГЕБРА ══════════ -->
+<section id="algebra" class="section">
+  <div class="card">
+    <h2>📐 Формули за съкратено умножение</h2>
+    <div class="box box-purple">
+      Тези формули са <strong>задължителни за НВО</strong>! Използват се за развиване на изрази И за разлагане на множители.
+    </div>
+    <div class="fml-grid" style="margin-top:16px;">
+      <div class="fml-card" style="background:#faf5ff;border-color:#d8b4fe;">
+        <div class="fml" style="color:#5b21b6;">(a + b)² = a² + 2ab + b²</div>
+        <div class="fml-label">Пълен квадрат на сума</div>
+      </div>
+      <div class="fml-card" style="background:#faf5ff;border-color:#d8b4fe;">
+        <div class="fml" style="color:#5b21b6;">(a − b)² = a² − 2ab + b²</div>
+        <div class="fml-label">Пълен квадрат на разлика</div>
+      </div>
+      <div class="fml-card" style="background:#faf5ff;border-color:#d8b4fe;">
+        <div class="fml" style="color:#5b21b6;">(a + b)(a − b) = a² − b²</div>
+        <div class="fml-label">Разлика на квадрати</div>
+      </div>
+    </div>
+    <h3>Примери:</h3>
+    <div class="ex">
+      (x + 3)² = x² + 6x + 9 &nbsp;&nbsp;(a=x, b=3 → 2ab = 2·x·3 = 6x)<br>
+      (2x − 1)² = 4x² − 4x + 1 &nbsp;&nbsp;(a=2x, b=1)<br>
+      (5 + y)(5 − y) = 25 − y²
+    </div>
+    <div class="box box-red">
+      <strong>Най-честата грешка:</strong> (a − b)² = a² − b² — ГРЕШНО!<br>
+      Средният член <strong>−2ab</strong> се пропуска. Резултатът е a² <strong>−2ab</strong> + b².
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔍 Разлагане на множители</h2>
+    <div class="box box-blue">
+      Разлагане = обратното на развиване. Намираме как да запишем многочлена като произведение.
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Метод</th><th>Изходен израз</th><th>Разложен</th></tr>
+        <tr><td>Общ множител</td><td>6x² + 4x</td><td>2x(3x + 2)</td></tr>
+        <tr><td>Разлика на квадрати</td><td>x² − 9</td><td>(x−3)(x+3)</td></tr>
+        <tr><td>Пълен квадрат</td><td>x² + 6x + 9</td><td>(x+3)²</td></tr>
+        <tr><td>Пълен квадрат</td><td>4x² − 4x + 1</td><td>(2x−1)²</td></tr>
+        <tr><td>Групиране</td><td>ax + ay + bx + by</td><td>(a+b)(x+y)</td></tr>
+      </table>
+    </div>
+    <h3>Стъпки за разлагане:</h3>
+    <ol class="rl">
+      <li>Търси <strong>общ множител</strong> — изнеси го пред скоба</li>
+      <li>Разпознай формула за съкратено умножение</li>
+      <li>Провери: разнесени = оригинален израз?</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>➗ Алгебрични дроби</h2>
+    <div class="g2">
+      <div>
+        <h3>Опростяване</h3>
+        <div class="ex">
+          (x² − 4) / (x + 2) = (x−2)(x+2) / (x+2) = <strong>x − 2</strong><br>
+          (при x ≠ −2)
+        </div>
+        <div class="box box-amber">
+          Задължително разложи числителя и знаменателя на множители, преди да съкращаваш!
+        </div>
+      </div>
+      <div>
+        <h3>Действия</h3>
+        <div class="ex">
+          <strong>Умножение:</strong> a/b · c/d = ac/bd<br><br>
+          <strong>Деление:</strong> a/b ÷ c/d = a/b · d/c = ad/bc<br><br>
+          <strong>Събиране:</strong> a/b + c/b = (a+c)/b<br>
+          (при различни знаменатели — намери НОК!)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Алгебра</h2>
+    <div id="alg-quiz"></div>
+    <button class="btn btn-pri" onclick="initAlgQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══════════ УРАВНЕНИЯ ══════════ -->
+<section id="uravneniya" class="section">
+  <div class="card">
+    <h2>⚖️ Линейно уравнение с една неизвестна</h2>
+    <div class="fml-card">
+      <div class="fml">ax + b = 0 &nbsp;→&nbsp; x = −b/a &nbsp;(при a ≠ 0)</div>
+    </div>
+    <h3>Метод за решаване:</h3>
+    <ol class="rl">
+      <li>Изнеси всички членове с <strong>x</strong> вляво, свободните — вдясно</li>
+      <li>Събери подобни членове</li>
+      <li>Раздели двете страни на коефициента пред x</li>
+      <li>Провери: замести x и виж дали уравнението е изпълнено</li>
+    </ol>
+    <div class="ex">
+      <strong>3x − 5 = x + 7</strong><br>
+      <div class="steps">
+        <div class="step">3x − x = 7 + 5 &nbsp;&nbsp;(пренасяме)</div>
+        <div class="step">2x = 12</div>
+        <div class="step">x = 6</div>
+        <div class="step">Проверка: 3·6−5 = 13 = 6+7 ✓</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔗 Системи от две уравнения</h2>
+    <div class="g2">
+      <div>
+        <h3>Метод на заместването</h3>
+        <div class="ex">
+          <strong>x + y = 8<br>x − y = 2</strong><br><br>
+          <div class="steps">
+            <div class="step">От 1-во: x = 8 − y</div>
+            <div class="step">Замества в 2-ро: (8−y)−y=2 → 8−2y=2 → y=3</div>
+            <div class="step">x = 8 − 3 = 5</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>Метод на събирането (елиминация)</h3>
+        <div class="ex">
+          <strong>2x + y = 5<br>x − y = 1</strong><br><br>
+          <div class="steps">
+            <div class="step">Събираме двете уравнения: 3x = 6</div>
+            <div class="step">x = 2</div>
+            <div class="step">От 1-во: 4+y=5 → y=1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📉 Линейни неравенства</h2>
+    <div class="box box-red">
+      <strong>Ключово правило:</strong> При умножение или деление с <strong>отрицателно число</strong> знакът на неравенството се <strong>ОБРЪЩА</strong>!
+    </div>
+    <div class="g2">
+      <div class="ex">
+        <strong>2x + 3 &gt; 7</strong><br>
+        2x &gt; 4 &nbsp;→&nbsp; x &gt; 2 ✓
+      </div>
+      <div class="ex">
+        <strong>−3x &lt; 9</strong><br>
+        Делим с −3, <strong>обръщаме знака</strong>:<br>
+        x &gt; −3 ✓
+      </div>
+    </div>
+    <div class="box box-amber">
+      Решението на неравенство е <strong>интервал</strong>, не единична стойност. Записва се x &gt; 2 или x ∈ (2, +∞).
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔲 Квадратно уравнение</h2>
+    <div class="fml-card">
+      <div class="fml">ax² + bx + c = 0 &nbsp;→&nbsp; D = b² − 4ac</div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Стойност на D</th><th>Корени</th><th>Пример</th></tr>
+        <tr><td>D &gt; 0</td><td>x<sub>1,2</sub> = (−b ± √D) / 2a &nbsp;(два различни корена)</td><td>x²−5x+6=0 → D=1 → x=2, x=3</td></tr>
+        <tr><td>D = 0</td><td>x = −b / 2a &nbsp;(двоен корен)</td><td>x²−4x+4=0 → x=2</td></tr>
+        <tr><td>D &lt; 0</td><td>Няма реални корени</td><td>x²+1=0 → D=−4</td></tr>
+      </table>
+    </div>
+    <div class="ex">
+      <strong>x² − 5x + 6 = 0</strong> &nbsp;(a=1, b=−5, c=6)<br>
+      D = (−5)² − 4·1·6 = 25 − 24 = 1 &gt; 0<br>
+      x<sub>1</sub> = (5 + 1) / 2 = 3 &nbsp;&nbsp; x<sub>2</sub> = (5 − 1) / 2 = 2
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Уравнения и неравенства</h2>
+    <div id="ur-quiz"></div>
+    <button class="btn btn-pri" onclick="initUrQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══════════ ФУНКЦИИ ══════════ -->
+<section id="funkcii" class="section">
+  <div class="card">
+    <h2>📈 Линейна функция</h2>
+    <div class="fml-card">
+      <div class="fml">y = kx + b</div>
+      <div class="fml-label">k = коефициент на наклон &nbsp;·&nbsp; b = свободен член</div>
+    </div>
+    <div class="g2" style="margin-top:16px;">
+      <div>
+        <h3>Свойства</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>k &gt; 0</th><td>Нарастваща функция (↗)</td></tr>
+            <tr><th>k &lt; 0</th><td>Намаляваща функция (↘)</td></tr>
+            <tr><th>k = 0</th><td>Константна функция (→)</td></tr>
+          </table>
+        </div>
+        <div class="box box-blue" style="margin-top:12px;">
+          Пресечна точка с <strong>Oy</strong>: x=0 → y = b<br>
+          Пресечна точка с <strong>Ox</strong>: y=0 → x = −b/k
+        </div>
+      </div>
+      <div>
+        <h3>Примери</h3>
+        <div class="ex">
+          <strong>y = 2x − 4</strong><br>
+          k = 2 (нарастваща)<br>
+          Пресича Oy: y = −4 &nbsp;→ точка (0, −4)<br>
+          Пресича Ox: 0=2x−4 → x=2 → точка (2, 0)
+        </div>
+        <div class="ex">
+          <strong>y = −x + 3</strong><br>
+          k = −1 (намаляваща)<br>
+          Пресича Oy: y = 3 &nbsp;→ точка (0, 3)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⇄ Видове пропорционалност</h2>
+    <div class="g2">
+      <div style="background:#f0fdf4;border:2px solid #86efac;border-radius:10px;padding:18px;">
+        <h3 style="color:var(--green);">Правопропорционална</h3>
+        <div class="fml-card" style="background:#fff;margin:10px 0;"><div class="fml">y = kx &nbsp;(b = 0)</div></div>
+        <div class="ex" style="background:white;">
+          Графиката е права, минаваща през <strong>началото (0,0)</strong><br><br>
+          Пример: цена = количество × единична цена
+        </div>
+      </div>
+      <div style="background:#e0f2fe;border:2px solid #7dd3fc;border-radius:10px;padding:18px;">
+        <h3 style="color:var(--blue);">Обратнопропорционална</h3>
+        <div class="fml-card" style="background:#fff;margin:10px 0;"><div class="fml">y = k / x &nbsp;(k ≠ 0)</div></div>
+        <div class="ex" style="background:white;">
+          Графиката е <strong>хипербола</strong><br><br>
+          Пример: скорост × време = константно разстояние
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Функции</h2>
+    <div id="fn-quiz"></div>
+    <button class="btn btn-pri" onclick="initFnQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══════════ ГЕОМЕТРИЯ ══════════ -->
+<section id="geometriya" class="section">
+  <div class="card">
+    <h2>📏 Триъгълник</h2>
+    <div class="g2">
+      <div>
+        <h3>Основни формули</h3>
+        <div class="fml-card"><div class="fml">P = a + b + c</div><div class="fml-label">Периметър</div></div>
+        <div class="fml-card"><div class="fml">S = a · h<sub>a</sub> / 2</div><div class="fml-label">Лице (основа × височина / 2)</div></div>
+        <div class="fml-card" style="background:#fef3c7;border-color:#fbbf24;">
+          <div class="fml">a² + b² = c²</div>
+          <div class="fml-label">Питагорова теорема (само за правоъгълен △)</div>
+        </div>
+        <div class="box box-blue" style="margin-top:12px;">
+          Сума на ъглите: α + β + γ = <strong>180°</strong>
+        </div>
+      </div>
+      <div>
+        <h3>Видове триъгълници</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>По страни</th><th>По ъгли</th></tr>
+            <tr><td>Равностранен (a=b=c)</td><td>Остроъгълен (3 остри ъгъла)</td></tr>
+            <tr><td>Равнобедрен (a=b)</td><td>Правоъгълен (1 прав ъгъл)</td></tr>
+            <tr><td>Разностранен</td><td>Тъпоъгълен (1 тъп ъгъл)</td></tr>
+          </table>
+        </div>
+        <div class="fig-wrap" style="margin-top:12px;">
+          <div class="fig">
+            <svg width="170" height="140" viewBox="0 0 170 140">
+              <polygon points="20,120 150,120 20,20" fill="#f0fdf4" stroke="#059669" stroke-width="2.5"/>
+              <polyline points="20,100 40,100 40,120" fill="none" stroke="#059669" stroke-width="2"/>
+              <text x="8" y="72" font-size="13" fill="#dc2626" font-weight="bold" font-family="sans-serif">a</text>
+              <text x="82" y="136" font-size="13" fill="#dc2626" font-weight="bold" font-family="sans-serif">b</text>
+              <text x="93" y="72" font-size="13" fill="#7c3aed" font-weight="bold" font-family="sans-serif">c</text>
+            </svg>
+            <p>Правоъгълен △<br>a²+b²=c²</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ex">
+      <strong>Пример — Питагорова теорема:</strong><br>
+      Катети a=3, b=4. Намери хипотенузата c.<br>
+      c² = 3² + 4² = 9 + 16 = 25 → c = √25 = <strong>5</strong>
+    </div>
+    <div class="ex">
+      <strong>Пример — Лице:</strong> Триъгълник с основа 8 cm и височина 5 cm<br>
+      S = 8 · 5 / 2 = <strong>20 cm²</strong>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>▭ Четириъгълници</h2>
+    <div class="box box-blue">Сума на ъглите в четириъгълник = <strong>360°</strong></div>
+    <div class="tbl-wrap" style="margin-top:14px;">
+      <table>
+        <tr><th>Фигура</th><th>Лице S</th><th>Периметър P</th><th>Особеност</th></tr>
+        <tr><td><strong>Правоъгълник</strong></td><td>a · b</td><td>2(a+b)</td><td>4 прави ъгъла</td></tr>
+        <tr><td><strong>Квадрат</strong></td><td>a²</td><td>4a</td><td>4 равни страни + 4 прави ъгъла</td></tr>
+        <tr><td><strong>Успоредник</strong></td><td>a · h</td><td>2(a+b)</td><td>h = разстоянието между основите</td></tr>
+        <tr><td><strong>Ромб</strong></td><td>d₁ · d₂ / 2</td><td>4a</td><td>d₁, d₂ = диагоналите</td></tr>
+        <tr><td><strong>Трапец</strong></td><td>(a+c) · h / 2</td><td>a+b+c+d</td><td>a, c = паралелните страни</td></tr>
+      </table>
+    </div>
+    <div class="g2" style="margin-top:14px;">
+      <div class="ex">
+        <strong>Успоредник:</strong> a=7, h=4<br>
+        S = 7 · 4 = <strong>28</strong>
+      </div>
+      <div class="ex">
+        <strong>Трапец:</strong> a=6, c=4, h=5<br>
+        S = (6+4) · 5 / 2 = <strong>25</strong>
+      </div>
+      <div class="ex">
+        <strong>Ромб:</strong> d₁=6, d₂=8<br>
+        S = 6 · 8 / 2 = <strong>24</strong>
+      </div>
+      <div class="ex">
+        <strong>Квадрат:</strong> a=5<br>
+        S = 25, P = 20
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⭕ Окръжност и кръг</h2>
+    <div class="g2">
+      <div>
+        <div class="fml-card"><div class="fml">C = 2·π·r = π·d</div><div class="fml-label">Дължина на окръжността</div></div>
+        <div class="fml-card"><div class="fml">S = π·r²</div><div class="fml-label">Лице на кръг</div></div>
+        <div class="box box-blue" style="margin-top:10px;">
+          π ≈ 3.14159... &nbsp;·&nbsp; d = 2r (диаметър)
+        </div>
+      </div>
+      <div>
+        <div class="fig-wrap">
+          <div class="fig">
+            <svg width="150" height="150" viewBox="0 0 150 150">
+              <circle cx="75" cy="75" r="60" fill="#e0f2fe" stroke="#0891b2" stroke-width="2.5"/>
+              <line x1="75" y1="75" x2="135" y2="75" stroke="#dc2626" stroke-width="2.5"/>
+              <text x="95" y="68" font-size="13" fill="#dc2626" font-weight="bold" font-family="sans-serif">r</text>
+              <line x1="15" y1="75" x2="135" y2="75" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <text x="60" y="136" font-size="12" fill="#7c3aed" font-family="sans-serif">d = 2r</text>
+            </svg>
+            <p>C = 2πr &nbsp; S = πr²</p>
+          </div>
+        </div>
+        <div class="ex">
+          r = 5: C = 10π ≈ 31.4<br>
+          S = 25π ≈ 78.5
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Геометрия</h2>
+    <div id="geo-quiz"></div>
+    <button class="btn btn-pri" onclick="initGeoQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══════════ ЗАДАЧИ ══════════ -->
+<section id="zadachi" class="section">
+  <div class="card">
+    <h2>🚗 Задачи за движение</h2>
+    <div class="fml-card"><div class="fml">S = v · t</div><div class="fml-label">Разстояние = скорост × време</div></div>
+    <div class="g2" style="margin-top:14px;">
+      <div>
+        <h3>Типови ситуации</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Ситуация</th><th>Уравнение</th></tr>
+            <tr><td>Движат се насреща</td><td>v₁·t + v₂·t = S</td></tr>
+            <tr><td>Движат се в 1 посока</td><td>|v₁·t − v₂·t| = S или v₁·t − v₂·t = 0 (срещат се)</td></tr>
+            <tr><td>Тръгват в различно време</td><td>Изравни разстоянията</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>Решен пример</h3>
+        <div class="ex">
+          <strong>Два велосипедиста тръгват насреща. Разстоянието е 120 km, скоростите им 30 и 10 km/h. Кога ще се срещнат?</strong><br><br>
+          <div class="steps">
+            <div class="step">Нека t = часовете до срещата</div>
+            <div class="step">30t + 10t = 120 &nbsp;→&nbsp; 40t = 120</div>
+            <div class="step">t = 3 часа ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔧 Задачи за работа</h2>
+    <div class="fml-card"><div class="fml">A = P · t &nbsp;→&nbsp; 1/T = 1/T₁ + 1/T₂</div><div class="fml-label">Работа = производителност × време &nbsp;·&nbsp; Заедно</div></div>
+    <div class="ex">
+      <strong>Работник А свършва работата за 6 ч, работник Б — за 12 ч. За колко часа ще я свършат заедно?</strong><br><br>
+      <div class="steps">
+        <div class="step">За 1 час: А прави 1/6, Б прави 1/12</div>
+        <div class="step">Заедно за 1 час: 1/6 + 1/12 = 2/12 + 1/12 = 3/12 = 1/4</div>
+        <div class="step">T = 4 часа ✓</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>💰 Проценти и лихви</h2>
+    <div class="fml-grid">
+      <div class="fml-card"><div class="fml">x% от A = A · x / 100</div><div class="fml-label">Намиране на процент</div></div>
+      <div class="fml-card"><div class="fml">L = K · p · t / 100</div><div class="fml-label">Лихва (K=капитал, p=%, t=години)</div></div>
+    </div>
+    <div class="g2" style="margin-top:12px;">
+      <div class="ex">
+        <strong>20% от 150 = ?</strong><br>
+        150 · 20 / 100 = <strong>30</strong>
+      </div>
+      <div class="ex">
+        <strong>Число е увеличено с 15% и станало 115. Намери числото.</strong><br>
+        x · 1.15 = 115 → x = 115/1.15 = <strong>100</strong>
+      </div>
+      <div class="ex">
+        <strong>Лихва: К=2000 лв, p=5%, t=1 год.</strong><br>
+        L = 2000 · 5 · 1 / 100 = <strong>100 лв</strong>
+      </div>
+      <div class="ex">
+        <strong>Намаление с 20%:</strong> нова цена = стара · 0.80<br>
+        <strong>Увеличение с 30%:</strong> нова цена = стара · 1.30
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📊 Средно аритметично и вероятност</h2>
+    <div class="g2">
+      <div>
+        <div class="fml-card"><div class="fml">x̄ = (x₁ + x₂ + ... + xₙ) / n</div><div class="fml-label">Средно аритметично</div></div>
+        <div class="ex">
+          Оценки: 5, 4, 6, 5, 4<br>
+          x̄ = (5+4+6+5+4)/5 = 24/5 = <strong>4.8</strong>
+        </div>
+      </div>
+      <div>
+        <div class="fml-card"><div class="fml">P(A) = брой благоприятни / брой всички</div><div class="fml-label">Класическа вероятност</div></div>
+        <div class="ex">
+          Зар 1–6. P(четно) = 3/6 = <strong>1/2</strong><br>
+          P(по-голямо от 4) = 2/6 = <strong>1/3</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Текстови задачи</h2>
+    <div id="zad-quiz"></div>
+    <button class="btn btn-pri" onclick="initZadQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══════════ ТЕСТ ══════════ -->
+<section id="test" class="section">
+  <div class="card">
+    <h2>🧪 Мини-тест — Математика НВО</h2>
+    <p style="color:var(--muted);margin-bottom:18px;font-size:.93em;">12 въпроса от всички теми. Избери отговор за всеки въпрос и виж резултата накрая.</p>
+    <div id="test-body"></div>
+    <div style="text-align:center;margin-top:18px;">
+      <button class="btn btn-pri" onclick="startTest()" id="test-start-btn">▶ Започни теста</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ────────────────────────────────────────────
+   NAVIGATION
+──────────────────────────────────────────── */
+function nav(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (el) { document.querySelectorAll('nav a').forEach(a => a.classList.remove('active')); el.classList.add('active'); }
+  window.scrollTo(0, 0);
+  if (id==='chisla'     && !document.querySelector('#ch-quiz  .q-wrap')) initChQuiz();
+  if (id==='algebra'    && !document.querySelector('#alg-quiz .q-wrap')) initAlgQuiz();
+  if (id==='uravneniya' && !document.querySelector('#ur-quiz  .q-wrap')) initUrQuiz();
+  if (id==='funkcii'    && !document.querySelector('#fn-quiz  .q-wrap')) initFnQuiz();
+  if (id==='geometriya' && !document.querySelector('#geo-quiz .q-wrap')) initGeoQuiz();
+  if (id==='zadachi'    && !document.querySelector('#zad-quiz .q-wrap')) initZadQuiz();
+}
+function highlightNav(id) {
+  const map={home:0,chisla:1,algebra:2,uravneniya:3,funkcii:4,geometriya:5,zadachi:6,test:7};
+  const links=document.querySelectorAll('nav a');
+  links.forEach(a=>a.classList.remove('active'));
+  if(map[id]!==undefined) links[map[id]].classList.add('active');
+}
+
+/* ────────────────────────────────────────────
+   QUIZ ENGINE
+──────────────────────────────────────────── */
+function buildQuiz(cid, questions) {
+  const c = document.getElementById(cid);
+  c.innerHTML = '';
+  questions.forEach((q, qi) => {
+    const d = document.createElement('div');
+    d.className = 'q-wrap';
+    d.innerHTML =
+      `<div class="q-text">${qi+1}. ${q.q}</div>` +
+      (q.s ? `<div class="q-sent">${q.s}</div>` : '') +
+      `<div class="opts">${q.opts.map((o,oi)=>
+        `<button class="opt" onclick="pick(this,${oi},${q.ans},'${esc(q.exp)}','${cid}',${qi})">${o}</button>`
+      ).join('')}</div>` +
+      `<div class="fb" id="fb-${cid}-${qi}"></div>`;
+    c.appendChild(d);
+  });
+}
+function esc(s){ return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
+function pick(btn, oi, ans, exp, cid, qi) {
+  const wrap = btn.closest('.q-wrap');
+  if (wrap.querySelector('.opt:disabled')) return;
+  wrap.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const fb = document.getElementById(`fb-${cid}-${qi}`);
+  if (oi===ans) { btn.classList.add('correct'); fb.textContent='✅ Браво! '+exp; fb.className='fb show fb-ok'; }
+  else { btn.classList.add('wrong'); wrap.querySelectorAll('.opt')[ans].classList.add('correct'); fb.textContent='❌ Грешка. '+exp; fb.className='fb show fb-err'; }
+}
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-.5); }
+
+/* ────────────────────────────────────────────
+   ЧИСЛА QUIZ DATA
+──────────────────────────────────────────── */
+const chData = [
+  {q:'Изчисли: √64 = ?', opts:['6','7','8','9'], ans:2,
+   exp:'8² = 64, значи √64 = 8.'},
+  {q:'Изчисли: (−3)² = ?', opts:['−9','−6','6','9'], ans:3,
+   exp:'(−3)² = (−3)·(−3) = 9. Четна степен на отрицателно число е положително.'},
+  {q:'Изчисли: (−2)³ = ?', opts:['−8','−6','6','8'], ans:0,
+   exp:'(−2)³ = (−2)·(−2)·(−2) = −8. Нечетна степен запазва знака.'},
+  {q:'Изчисли: |−7| + |−3| = ?', opts:['−10','−4','4','10'], ans:3,
+   exp:'|−7| = 7 и |−3| = 3, значи 7 + 3 = 10.'},
+  {q:'Изчисли: 2⁻³ = ?', opts:['−8','1/6','1/8','8'], ans:2,
+   exp:'2⁻³ = 1/2³ = 1/8.'},
+  {q:'Изчисли: √12 · √3 = ?', opts:['3','4','6','9'], ans:2,
+   exp:'√12 · √3 = √(12·3) = √36 = 6.'},
+  {q:'Кое число е по-голямо?', s:'−2/3 или −3/4', opts:['−2/3 (по-голямо)','−3/4 (по-голямо)','Равни са'], ans:0,
+   exp:'−2/3 = −8/12 и −3/4 = −9/12. Тъй като −8 > −9, имаме −2/3 > −3/4.'},
+  {q:'Изчисли: 5⁰ = ?', opts:['0','1','5','25'], ans:1,
+   exp:'Всяко число (≠0) на степен 0 = 1.'},
+  {q:'Изчисли: √(16/25) = ?', opts:['4/25','4/5','2/5','16/5'], ans:1,
+   exp:'√(16/25) = √16/√25 = 4/5.'},
+  {q:'Изчисли: 3² · 3³ = ?', opts:['3⁵','3⁶','9⁵','6⁶'], ans:0,
+   exp:'aᵐ · aⁿ = aᵐ⁺ⁿ → 3² · 3³ = 3⁵ = 243.'}
+];
+function initChQuiz(){ buildQuiz('ch-quiz', shuffle(chData).slice(0,5)); }
+
+/* ────────────────────────────────────────────
+   АЛГЕБРА QUIZ DATA
+──────────────────────────────────────────── */
+const algData = [
+  {q:'Развий: (a + 3)² = ?', opts:['a² + 9','a² + 3a + 9','a² + 6a + 9','a² + 6a + 3'], ans:2,
+   exp:'(a+b)² = a² + 2ab + b². Тук b=3 → 2ab = 6a → a² + 6a + 9.'},
+  {q:'Изчисли: (2x − 1)(2x + 1) = ?', opts:['2x² − 1','4x − 1','4x² − 1','4x² + 1'], ans:2,
+   exp:'(a−b)(a+b) = a² − b². Тук a=2x, b=1 → 4x² − 1.'},
+  {q:'Разложи на множители: x² − 9 = ?', opts:['(x−3)²','(x+3)²','(x−3)(x+3)','(x−9)(x+1)'], ans:2,
+   exp:'Разлика на квадрати: a²−b² = (a−b)(a+b). Тук a=x, b=3.'},
+  {q:'Разложи на множители: x² + 6x + 9 = ?', opts:['(x+3)²','(x+9)(x+1)','(x−3)²','x(x+6)+9'], ans:0,
+   exp:'Пълен квадрат: a²+2ab+b² = (a+b)². Тук a=x, b=3 → (x+3)².'},
+  {q:'Опрости: 6a³b² / (2a²b) = ?', opts:['3ab','3a²b','3ab²','4a²b²'], ans:0,
+   exp:'6/2 = 3, a³/a² = a, b²/b = b → резултатът е 3ab.'},
+  {q:'Умножи: 3x² · 2x³ = ?', opts:['5x⁵','6x⁵','6x⁶','5x⁶'], ans:1,
+   exp:'3·2 = 6 и x²·x³ = x⁵ (събираме показателите) → 6x⁵.'},
+  {q:'Развий: (x − y)² = ?', opts:['x² − y²','x² − 2xy + y²','x² + 2xy + y²','x² + y²'], ans:1,
+   exp:'(a−b)² = a² − 2ab + b² → x² − 2xy + y².'},
+  {q:'Опрости: (x² − 4) / (x + 2) при x ≠ −2 = ?', opts:['x − 2','x + 2','x² − 2','x − 4'], ans:0,
+   exp:'x²−4 = (x−2)(x+2) → съкращаваме (x+2) → x−2.'}
+];
+function initAlgQuiz(){ buildQuiz('alg-quiz', shuffle(algData).slice(0,5)); }
+
+/* ────────────────────────────────────────────
+   УРАВНЕНИЯ QUIZ DATA
+──────────────────────────────────────────── */
+const urData = [
+  {q:'Реши уравнението: 2x + 4 = 10', opts:['x = 1','x = 2','x = 3','x = 7'], ans:2,
+   exp:'2x = 10 − 4 = 6 → x = 3. Проверка: 2·3+4 = 10 ✓'},
+  {q:'Реши уравнението: 3x − 5 = x + 7', opts:['x = 1','x = 6','x = 3','x = −1'], ans:1,
+   exp:'3x−x = 7+5 → 2x = 12 → x = 6.'},
+  {q:'В системата x+y=8, x−y=2 стойността на x е:', opts:['x = 3','x = 5','x = 6','x = 2'], ans:1,
+   exp:'Събираме: 2x = 10 → x = 5. После y = 8−5 = 3.'},
+  {q:'Дискриминантата на x² − 5x + 6 = 0 е:', opts:['D = −1','D = 1','D = 5','D = 25'], ans:1,
+   exp:'D = b²−4ac = (−5)²−4·1·6 = 25−24 = 1.'},
+  {q:'Корените на x² − 5x + 6 = 0 са:', opts:['x₁=1, x₂=6','x₁=2, x₂=3','x₁=−2, x₂=−3','x₁=5, x₂=6'], ans:1,
+   exp:'D=1 → x = (5±1)/2 → x₁=3, x₂=2.'},
+  {q:'Реши неравенството: 2x + 3 > 7', opts:['x > 2','x > 5','x < 2','x > 7'], ans:0,
+   exp:'2x > 4 → x > 2.'},
+  {q:'Реши: −3x < 9. Решението е:', opts:['x < −3','x > −3','x < 3','x > 3'], ans:1,
+   exp:'Делим с −3 и ОБРЪЩАМЕ знака: x > −3.'},
+  {q:'Реши: 3(x − 2) = x + 4', opts:['x = 5','x = 7','x = −1','x = 3'], ans:0,
+   exp:'3x−6 = x+4 → 2x = 10 → x = 5.'}
+];
+function initUrQuiz(){ buildQuiz('ur-quiz', shuffle(urData).slice(0,5)); }
+
+/* ────────────────────────────────────────────
+   ФУНКЦИИ QUIZ DATA
+──────────────────────────────────────────── */
+const fnData = [
+  {q:'В y = 3x − 2 коефициентът на наклон k =', opts:['−2','2','3','−3'], ans:2,
+   exp:'В y = kx + b, k е пред x. Тук k = 3.'},
+  {q:'В y = 3x − 2 свободният член b =', opts:['−2','2','3','−3'], ans:0,
+   exp:'b е добавеното число. Тук b = −2.'},
+  {q:'y = 4x е:', opts:['Правопропорционална','Обратнопропорционална','Линейна с b≠0','Квадратна'], ans:0,
+   exp:'y = kx (b=0) и минава през началото → правопропорционална.'},
+  {q:'Ако k > 0 в y = kx + b, функцията е:', opts:['Намаляваща','Нарастваща','Константна','Хипербола'], ans:1,
+   exp:'Положителен наклон → функцията нараства отляво надясно.'},
+  {q:'За y = −2x + 1 при x = 0, y =', opts:['−2','−1','0','1'], ans:3,
+   exp:'При x=0: y = −2·0 + 1 = 1. Точката (0,1) е пресечната точка с Oy.'},
+  {q:'За y = 3x − 6 при y = 0, x =', opts:['2','−2','6','3'], ans:0,
+   exp:'0 = 3x−6 → 3x = 6 → x = 2. Точката (2,0) е пресечната с Ox.'},
+  {q:'y = 5/x е:', opts:['Правопропорционална','Обратнопропорционална','Линейна','Константна'], ans:1,
+   exp:'y = k/x е обратнопропорционална зависимост, графиката е хипербола.'}
+];
+function initFnQuiz(){ buildQuiz('fn-quiz', shuffle(fnData).slice(0,5)); }
+
+/* ────────────────────────────────────────────
+   ГЕОМЕТРИЯ QUIZ DATA
+──────────────────────────────────────────── */
+const geoData = [
+  {q:'В правоъгълен △ катетите са 3 и 4. Хипотенузата е:', opts:['5','7','√7','√14'], ans:0,
+   exp:'c² = 3²+4² = 9+16 = 25 → c = 5. (Питагорова теорема)'},
+  {q:'Лице на △ с основа 8 и височина 5:', opts:['13','20','40','80'], ans:1,
+   exp:'S = a·h/2 = 8·5/2 = 20.'},
+  {q:'Лице на кръг с r = 3:', opts:['3π','6π','9π','18π'], ans:2,
+   exp:'S = πr² = π·9 = 9π.'},
+  {q:'Обиколка на окръжност с r = 5:', opts:['5π','10π','25π','15π'], ans:1,
+   exp:'C = 2πr = 2·π·5 = 10π.'},
+  {q:'Лице на трапец с основи 5 и 3, и височина 4:', opts:['8','16','32','20'], ans:1,
+   exp:'S = (5+3)·4/2 = 8·4/2 = 16.'},
+  {q:'Сума на вътрешните ъгли на триъгълник:', opts:['90°','180°','270°','360°'], ans:1,
+   exp:'Сумата на ъглите в произволен триъгълник е винаги 180°.'},
+  {q:'Лице на ромб с диагонали 6 и 8:', opts:['14','24','48','28'], ans:1,
+   exp:'S = d₁·d₂/2 = 6·8/2 = 24.'},
+  {q:'В правоъгълен △ катет=6, хипотенуза=10. Другият катет:', opts:['4','6','8','√136'], ans:2,
+   exp:'b² = c²−a² = 100−36 = 64 → b = 8.'},
+  {q:'Лице на успоредник с основа 7 и височина 3:', opts:['10','14','21','42'], ans:2,
+   exp:'S = a·h = 7·3 = 21.'},
+  {q:'Лице на квадрат с страна 6:', opts:['12','24','36','72'], ans:2,
+   exp:'S = a² = 6² = 36.'}
+];
+function initGeoQuiz(){ buildQuiz('geo-quiz', shuffle(geoData).slice(0,5)); }
+
+/* ────────────────────────────────────────────
+   ЗАДАЧИ QUIZ DATA
+──────────────────────────────────────────── */
+const zadData = [
+  {q:'Влак изминава 300 km за 3 ч. Скоростта му е:', opts:['60 km/h','80 km/h','100 km/h','150 km/h'], ans:2,
+   exp:'v = S/t = 300/3 = 100 km/h.'},
+  {q:'Работник А свършва работа за 6 ч, Б за 12 ч. Заедно за:', opts:['4 ч','5 ч','6 ч','9 ч'], ans:0,
+   exp:'1/T = 1/6 + 1/12 = 2/12 + 1/12 = 3/12 = 1/4 → T = 4 ч.'},
+  {q:'20% от 150 е:', opts:['20','30','50','75'], ans:1,
+   exp:'150 · 20/100 = 30.'},
+  {q:'Число е увеличено с 15% и станало 115. Числото е:', opts:['85','90','100','115'], ans:2,
+   exp:'x · 1.15 = 115 → x = 115/1.15 = 100.'},
+  {q:'Два велосипедиста тръгват насреща, разстоянието е 120 km, скоростите им 30 и 10 km/h. Ще се срещнат след:', opts:['2 ч','3 ч','4 ч','6 ч'], ans:1,
+   exp:'30t + 10t = 120 → 40t = 120 → t = 3 ч.'},
+  {q:'Лихва: капитал 2000 лв, 5% годишна лихва, 1 година:', opts:['50 лв','100 лв','200 лв','500 лв'], ans:1,
+   exp:'L = K·p·t/100 = 2000·5·1/100 = 100 лв.'},
+  {q:'Средното аритметично на 3, 5, 7, 9 е:', opts:['5','6','7','8'], ans:1,
+   exp:'(3+5+7+9)/4 = 24/4 = 6.'},
+  {q:'При хвърляне на зар вероятността да излезе четно число е:', opts:['1/6','1/3','1/2','2/3'], ans:2,
+   exp:'Четни числа: 2, 4, 6 → 3 от 6 → P = 3/6 = 1/2.'}
+];
+function initZadQuiz(){ buildQuiz('zad-quiz', shuffle(zadData).slice(0,5)); }
+
+/* ────────────────────────────────────────────
+   МИНИ-ТЕСТ
+──────────────────────────────────────────── */
+const testPool = [
+  {q:'(a − b)² развито е равно на:',
+   opts:['a² − b²','a² − ab + b²','a² − 2ab + b²','a² + 2ab − b²'], ans:2,
+   exp:'(a−b)² = a² − 2ab + b². Средният член е −2ab!'},
+  {q:'√12 · √3 = ?', opts:['3','4','6','√15'], ans:2,
+   exp:'√12 · √3 = √36 = 6.'},
+  {q:'(−3)² = ?', opts:['−9','−6','6','9'], ans:3,
+   exp:'Четна степен на отрицателно число е положително: (−3)² = 9.'},
+  {q:'Реши: 3x − 5 = x + 7', opts:['x = 1','x = 4','x = 6','x = 12'], ans:2,
+   exp:'2x = 12 → x = 6.'},
+  {q:'В системата x+y=8, x−y=2, x = ?', opts:['2','3','5','6'], ans:2,
+   exp:'Събираме: 2x=10 → x=5.'},
+  {q:'При реши −2x < 6 → ?', opts:['x < −3','x > −3','x < 3','x > 3'], ans:1,
+   exp:'Делим с −2 и обръщаме знака → x > −3.'},
+  {q:'В y = 2x + 3, при x = 0, y = ?', opts:['−3','0','2','3'], ans:3,
+   exp:'При x=0: y = 0 + 3 = 3. Това е пресечната точка с Oy.'},
+  {q:'В правоъгълен △ катетите са 6 и 8. Хипотенузата е:',
+   opts:['7','10','12','√100'], ans:1,
+   exp:'c² = 36+64 = 100 → c = 10.'},
+  {q:'Лице на кръг с r = 4:', opts:['4π','8π','16π','32π'], ans:2,
+   exp:'S = πr² = π·16 = 16π.'},
+  {q:'Лице на трапец с основи 6 и 4, и височина 5:', opts:['15','25','50','30'], ans:1,
+   exp:'S = (6+4)·5/2 = 50/2 = 25.'},
+  {q:'20% от 250 е:', opts:['20','50','25','45'], ans:1,
+   exp:'250 · 20/100 = 50.'},
+  {q:'Разложи: x² − 16 = ?', opts:['(x−4)²','(x+4)²','(x−4)(x+4)','(x−16)(x+1)'], ans:2,
+   exp:'Разлика на квадрати: a²−b² = (a−b)(a+b). Тук a=x, b=4.'}
+];
+
+let tScore=0, tDone=0, tTotal=0;
+
+function startTest() {
+  document.getElementById('test-start-btn').style.display='none';
+  tScore=0; tDone=0;
+  const qs = shuffle(testPool).slice(0,12);
+  tTotal = qs.length;
+  const body = document.getElementById('test-body');
+  body.innerHTML =
+    `<div style="display:flex;justify-content:space-between;font-size:.88em;color:var(--muted);margin-bottom:4px;">
+       <span>Прогрес</span><span id="t-prog-txt">0 / ${tTotal}</span>
+     </div>
+     <div class="prog-bar"><div class="prog-fill" id="t-prog" style="width:0%"></div></div>`;
+  qs.forEach((q,qi)=>{
+    const d=document.createElement('div');
+    d.className='q-wrap';
+    d.innerHTML=
+      `<div class="q-text">${qi+1}. ${q.q}</div>`+
+      `<div class="opts">${q.opts.map((o,oi)=>
+        `<button class="opt" onclick="testPick(this,${oi},${q.ans},'${esc(q.exp)}',${qi},${tTotal})">${o}</button>`
+      ).join('')}</div>`+
+      `<div class="fb" id="t-fb-${qi}"></div>`;
+    body.appendChild(d);
+  });
+}
+
+function testPick(btn,oi,ans,exp,qi,total){
+  const wrap=btn.closest('.q-wrap');
+  if(wrap.querySelector('.opt:disabled')) return;
+  wrap.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  tDone++;
+  const fb=document.getElementById(`t-fb-${qi}`);
+  if(oi===ans){tScore++;btn.classList.add('correct');fb.textContent='✅ '+exp;fb.className='fb show fb-ok';}
+  else{btn.classList.add('wrong');wrap.querySelectorAll('.opt')[ans].classList.add('correct');fb.textContent='❌ '+exp;fb.className='fb show fb-err';}
+  document.getElementById('t-prog-txt').textContent=`${tDone} / ${total}`;
+  document.getElementById('t-prog').style.width=`${(tDone/total)*100}%`;
+  if(tDone===total) setTimeout(()=>showScore(total),400);
+}
+
+function showScore(total){
+  const body=document.getElementById('test-body');
+  const pct=Math.round(tScore/total*100);
+  let ico,msg;
+  if(pct>=90){ico='🏆';msg='Отличен! Напълно готов за НВО!';}
+  else if(pct>=70){ico='😊';msg='Добре! Повтори 1-2 теми и ще си перфектен!';}
+  else if(pct>=50){ico='💪';msg='Не се отказвай! Прегледай грешните теми.';}
+  else{ico='📚';msg='Върни се към теорията — ще стане!';}
+  const sd=document.createElement('div');
+  sd.className='score-box';
+  sd.innerHTML=
+    `<div style="font-size:2.5em;">${ico}</div>
+     <div class="score-num">${tScore} / ${total}</div>
+     <div style="font-size:1.15em;margin:6px 0;">${pct}%</div>
+     <div style="opacity:.9;">${msg}</div>
+     <button class="btn btn-whi" style="margin-top:18px;"
+       onclick="document.getElementById('test-body').innerHTML='';document.getElementById('test-start-btn').style.display='inline-block';">
+       🔄 Опитай отново
+     </button>`;
+  body.appendChild(sd);
+}
+</script>
+</body>
+</html>

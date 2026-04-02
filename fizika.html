@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Физика и астрономия — 7. клас</title>
+<style>
+:root{
+  --blue:   #6366f1;
+  --blue-d: #4f46e5;
+  --green:  #059669;
+  --amber:  #d97706;
+  --red:    #dc2626;
+  --purple: #7c3aed;
+  --teal:   #0891b2;
+  --bg:     #f5f3ff;
+  --card:   #ffffff;
+  --text:   #1e1b4b;
+  --muted:  #64748b;
+  --border: #e0e7ff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;}
+
+header{background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);color:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.25);}
+.h-inner{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:12px;}
+.h-icon{font-size:2em;}
+.h-title h1{font-size:1.35em;font-weight:700;}
+.h-title p{font-size:.82em;opacity:.85;}
+
+nav{background:rgba(0,0,0,.18);overflow-x:auto;}
+nav ul{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;list-style:none;gap:2px;white-space:nowrap;}
+nav a{display:block;padding:9px 13px;color:rgba(255,255,255,.82);text-decoration:none;font-size:.86em;border-radius:6px 6px 0 0;transition:all .2s;}
+nav a:hover{background:rgba(255,255,255,.18);color:#fff;}
+nav a.active{background:#fff;color:var(--blue);font-weight:700;}
+
+main{max-width:1200px;margin:0 auto;padding:28px 20px;}
+.section{display:none;}.section.active{display:block;}
+
+.card{background:var(--card);border-radius:14px;padding:24px;margin-bottom:22px;box-shadow:0 1px 4px rgba(0,0,0,.09);border:1px solid var(--border);}
+.card h2{font-size:1.35em;color:var(--blue);margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border);}
+.card h3{font-size:1.05em;margin:16px 0 8px;}
+
+.box{padding:14px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:.95em;}
+.box-blue  {background:#eef2ff;border-left:4px solid var(--blue);}
+.box-green {background:#f0fdf4;border-left:4px solid var(--green);}
+.box-amber {background:#fffbeb;border-left:4px solid var(--amber);}
+.box-red   {background:#fef2f2;border-left:4px solid var(--red);}
+
+.fml-card{background:#eef2ff;border:2px solid var(--blue);border-radius:10px;padding:13px 18px;margin:10px 0;text-align:center;}
+.fml-card .fml{font-size:1.15em;font-weight:700;color:#312e81;letter-spacing:.02em;}
+.fml-card .fml-label{font-size:.8em;color:var(--muted);margin-top:4px;}
+.fml-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0;}
+
+.ex{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:14px;margin:10px 0;}
+.step{counter-increment:steps;margin:5px 0;padding-left:22px;position:relative;font-size:.93em;}
+.step::before{content:counter(steps)'.';position:absolute;left:0;font-weight:700;color:var(--blue);}
+.steps{counter-reset:steps;}
+
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:.93em;}
+th{background:var(--blue);color:#fff;padding:11px 14px;text-align:left;}
+td{padding:9px 14px;border-bottom:1px solid var(--border);}
+tr:nth-child(even) td{background:#eef2ff;}
+tr:hover td{background:#e0e7ff;}
+
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+
+.hero{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-radius:16px;padding:36px;margin-bottom:28px;text-align:center;}
+.hero h2{font-size:1.9em;margin-bottom:10px;}
+.hero p{font-size:1.05em;opacity:.92;max-width:600px;margin:0 auto 22px;}
+
+.tc{background:#fff;border-radius:12px;padding:20px;cursor:pointer;border:2px solid var(--border);transition:all .2s;text-align:center;}
+.tc:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 4px 14px rgba(99,102,241,.2);}
+.tc .ico{font-size:2.2em;margin-bottom:6px;}
+.tc h3{font-size:.95em;color:var(--blue);}
+.tc p{font-size:.8em;color:var(--muted);margin-top:4px;}
+
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;font-size:.93em;cursor:pointer;border:none;font-family:inherit;transition:all .2s;font-weight:600;}
+.btn-pri{background:var(--blue);color:#fff;}
+.btn-pri:hover{background:var(--blue-d);}
+.btn-whi{background:#fff;color:var(--blue);}
+.btn-whi:hover{background:#eef2ff;}
+
+.q-wrap{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:14px;}
+.q-wrap .q-text{font-size:1.02em;font-weight:600;margin-bottom:14px;}
+.q-sent{font-style:italic;font-size:1.05em;background:#eef2ff;padding:10px 14px;border-radius:6px;margin-bottom:14px;border-left:3px solid var(--amber);}
+.opts{display:grid;gap:7px;}
+.opt{background:#fff;border:2px solid var(--border);border-radius:8px;padding:9px 14px;cursor:pointer;text-align:left;font-size:.93em;transition:all .2s;font-family:inherit;}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#eef2ff;}
+.opt.correct{background:#f0fdf4;border-color:var(--green);color:#166534;}
+.opt.wrong{background:#fef2f2;border-color:var(--red);color:#991b1b;}
+.fb{margin-top:10px;padding:9px 13px;border-radius:6px;font-size:.88em;display:none;}
+.fb.show{display:block;}
+.fb-ok{background:#f0fdf4;color:#166534;border:1px solid #86efac;}
+.fb-err{background:#fef2f2;color:#991b1b;border:1px solid #fca5a5;}
+.fb-info{background:#eef2ff;color:#312e81;border:1px solid #a5b4fc;}
+
+.prog-bar{background:var(--border);border-radius:99px;height:8px;overflow:hidden;margin:10px 0;}
+.prog-fill{background:var(--green);height:100%;transition:width .5s;}
+.score-box{text-align:center;padding:28px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-radius:14px;margin-top:22px;}
+.score-num{font-size:3em;font-weight:700;}
+
+/* Atom diagram */
+.atom-svg{display:block;margin:10px auto;}
+
+ul.rl,ol.rl{padding-left:22px;}
+ul.rl li,ol.rl li{margin-bottom:7px;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-thumb{background:#c7d2fe;border-radius:3px;}
+@media(max-width:680px){main{padding:12px;}.hero{padding:22px;}.hero h2{font-size:1.4em;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-inner">
+    <a href="index.html" style="color:rgba(255,255,255,.75);text-decoration:none;font-size:.85em;white-space:nowrap;padding:6px 12px;border:1px solid rgba(255,255,255,.35);border-radius:6px;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='transparent'">← Начало</a>
+    <div class="h-icon">⚡</div>
+    <div class="h-title">
+      <h1>Физика и астрономия — 7. клас</h1>
+      <p>Електричен ток · Светлина · Звук · Атом · Космос</p>
+    </div>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#" class="active" onclick="nav('home',this)">🏠 Начало</a></li>
+      <li><a href="#" onclick="nav('tok',this)">⚡ Ел. ток</a></li>
+      <li><a href="#" onclick="nav('svetlina',this)">💡 Светлина</a></li>
+      <li><a href="#" onclick="nav('zvuk',this)">🔊 Звук и вълни</a></li>
+      <li><a href="#" onclick="nav('atom',this)">⚛️ Атом</a></li>
+      <li><a href="#" onclick="nav('astro',this)">🌌 Астрономия</a></li>
+      <li><a href="#" onclick="nav('test',this)">🧪 Тест</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<!-- ══ НАЧАЛО ══ -->
+<section id="home" class="section active">
+  <div class="hero">
+    <h2>Физика и астрономия 💡</h2>
+    <p>Разбери как работи токът, светлината, звукът, атомът и вселената — с ясни обяснения, формули и примери.</p>
+    <button class="btn btn-whi" onclick="nav('test',null);highlightNav('test')">Направи тест →</button>
+  </div>
+
+  <div class="card">
+    <h2>📋 Всички формули накратко</h2>
+    <div class="fml-grid">
+      <div class="fml-card"><div class="fml">I = U / R</div><div class="fml-label">Закон на Ом &nbsp;·&nbsp; [A = V/Ω]</div></div>
+      <div class="fml-card"><div class="fml">P = U · I</div><div class="fml-label">Мощност &nbsp;·&nbsp; [W = V·A]</div></div>
+      <div class="fml-card"><div class="fml">Q = I² · R · t</div><div class="fml-label">Джаулова топлина &nbsp;·&nbsp; [J]</div></div>
+      <div class="fml-card"><div class="fml">R = R₁ + R₂</div><div class="fml-label">Последователна връзка</div></div>
+      <div class="fml-card"><div class="fml">1/R = 1/R₁ + 1/R₂</div><div class="fml-label">Паралелна връзка</div></div>
+      <div class="fml-card"><div class="fml">ν = 1 / T</div><div class="fml-label">Честота &nbsp;·&nbsp; [Hz = 1/s]</div></div>
+      <div class="fml-card"><div class="fml">v = λ · f</div><div class="fml-label">Вълново уравнение &nbsp;·&nbsp; [m/s]</div></div>
+    </div>
+  </div>
+
+  <div class="g3">
+    <div class="tc" onclick="nav('tok',null);highlightNav('tok')"><div class="ico">⚡</div><h3>Електричен ток</h3><p>Ом, мощност, верига</p></div>
+    <div class="tc" onclick="nav('svetlina',null);highlightNav('svetlina')"><div class="ico">💡</div><h3>Светлина</h3><p>Отражение, пречупване, лещи</p></div>
+    <div class="tc" onclick="nav('zvuk',null);highlightNav('zvuk')"><div class="ico">🔊</div><h3>Звук и вълни</h3><p>Трептения, честота, вълни</p></div>
+    <div class="tc" onclick="nav('atom',null);highlightNav('atom')"><div class="ico">⚛️</div><h3>Атом</h3><p>Строеж, радиоактивност</p></div>
+    <div class="tc" onclick="nav('astro',null);highlightNav('astro')"><div class="ico">🌌</div><h3>Астрономия</h3><p>Слънчева система, звезди</p></div>
+    <div class="tc" onclick="nav('test',null);highlightNav('test')"><div class="ico">🧪</div><h3>Тест</h3><p>12 въпроса, всички теми</p></div>
+  </div>
+
+  <div class="card" style="margin-top:22px;">
+    <h2>⚠️ Най-честите грешки</h2>
+    <div class="g2">
+      <div class="box box-amber"><strong>Посоката на тока ≠ посоката на електроните</strong><br><br>Условната посока на тока е от + към −, докато електроните се движат от − към +.</div>
+      <div class="box box-amber"><strong>Паралелна верига: 1/R, не R₁+R₂</strong><br><br>1/R = 1/6 + 1/12 = 1/4 → R = 4 Ω. Резултатът е по-малък от всяко от R₁ и R₂!</div>
+      <div class="box box-amber"><strong>Честота и период са реципрочни</strong><br><br>ν = 1/T и T = 1/ν. Ако T = 0.5 s → ν = 2 Hz (не 0.5 Hz).</div>
+      <div class="box box-amber"><strong>Реален vs. виртуален образ</strong><br><br>Реален образ = може да се прожектира на екран. Виртуален = само се вижда (плоско огледало).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ЕЛЕКТРИЧЕН ТОК ══ -->
+<section id="tok" class="section">
+  <div class="card">
+    <h2>⚡ Основни понятия</h2>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Величина</th><th>Означение</th><th>Единица</th><th>Описание</th></tr>
+        <tr><td><strong>Електрически ток</strong></td><td>I</td><td>Ампер (A)</td><td>Количество заряд за секунда</td></tr>
+        <tr><td><strong>Напрежение</strong></td><td>U</td><td>Волт (V)</td><td>Работа за пренос на единица заряд</td></tr>
+        <tr><td><strong>Съпротивление</strong></td><td>R</td><td>Ом (Ω)</td><td>Пречка пред движението на тока</td></tr>
+        <tr><td><strong>Мощност</strong></td><td>P</td><td>Ват (W)</td><td>Работа за единица време</td></tr>
+        <tr><td><strong>Енергия/Топлина</strong></td><td>Q</td><td>Джаул (J)</td><td>Отделена топлина</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📐 Закон на Ом и формули</h2>
+    <div class="fml-grid">
+      <div class="fml-card"><div class="fml">I = U / R</div><div class="fml-label">Ток = Напрежение / Съпротивление</div></div>
+      <div class="fml-card"><div class="fml">U = I · R</div><div class="fml-label">Напрежение = Ток × Съпротивление</div></div>
+      <div class="fml-card"><div class="fml">P = U · I</div><div class="fml-label">Мощност = Напрежение × Ток</div></div>
+      <div class="fml-card"><div class="fml">Q = I² · R · t</div><div class="fml-label">Топлина (Джаулов закон)</div></div>
+    </div>
+    <div class="g2" style="margin-top:14px;">
+      <div class="ex">
+        <strong>Пример 1 — Закон на Ом:</strong><br>
+        U = 12 V, R = 4 Ω → I = ?<br>
+        <div class="steps">
+          <div class="step">I = U/R = 12/4 = <strong>3 A</strong></div>
+        </div>
+      </div>
+      <div class="ex">
+        <strong>Пример 2 — Мощност:</strong><br>
+        U = 220 V, I = 2 A → P = ?<br>
+        <div class="steps">
+          <div class="step">P = U·I = 220·2 = <strong>440 W</strong></div>
+        </div>
+      </div>
+      <div class="ex">
+        <strong>Пример 3 — Джаулов закон:</strong><br>
+        I = 2 A, R = 5 Ω, t = 3 s → Q = ?<br>
+        <div class="steps">
+          <div class="step">Q = I²·R·t = 4·5·3 = <strong>60 J</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔗 Последователна и паралелна верига</h2>
+    <div class="g2">
+      <div style="background:#f0fdf4;border:2px solid #86efac;border-radius:10px;padding:18px;">
+        <h3 style="color:var(--green);">Последователна верига</h3>
+        <div class="fml-card" style="background:white;margin:10px 0;"><div class="fml">R = R₁ + R₂ + R₃</div></div>
+        <ul class="rl" style="margin-top:8px;font-size:.9em;">
+          <li>Токът е <strong>еднакъв</strong> навсякъде: I₁ = I₂ = I</li>
+          <li>Напрежението се <strong>разпределя</strong>: U = U₁ + U₂</li>
+          <li>R<sub>общо</sub> е по-голямо от всяко R</li>
+        </ul>
+        <div class="ex" style="margin-top:8px;background:white;">
+          R₁ = 10 Ω, R₂ = 15 Ω → R = <strong>25 Ω</strong>
+        </div>
+      </div>
+      <div style="background:#eef2ff;border:2px solid #a5b4fc;border-radius:10px;padding:18px;">
+        <h3 style="color:var(--blue);">Паралелна верига</h3>
+        <div class="fml-card" style="background:white;margin:10px 0;"><div class="fml">1/R = 1/R₁ + 1/R₂</div></div>
+        <ul class="rl" style="margin-top:8px;font-size:.9em;">
+          <li>Напрежението е <strong>еднакво</strong>: U₁ = U₂ = U</li>
+          <li>Токът се <strong>разделя</strong>: I = I₁ + I₂</li>
+          <li>R<sub>общо</sub> е по-малко от всяко R!</li>
+        </ul>
+        <div class="ex" style="margin-top:8px;background:white;">
+          R₁=6 Ω, R₂=12 Ω → 1/R=1/6+1/12=3/12=1/4 → R = <strong>4 Ω</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Електричен ток</h2>
+    <div id="tok-quiz"></div>
+    <button class="btn btn-pri" onclick="initTokQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══ СВЕТЛИНА ══ -->
+<section id="svetlina" class="section">
+  <div class="card">
+    <h2>💡 Отражение и пречупване</h2>
+    <div class="g2">
+      <div>
+        <h3>Закон на отражението</h3>
+        <div class="box box-blue">
+          Ъгълът на падане = Ъгълът на отражение<br>
+          (и двата се мерят спрямо нормалата)
+        </div>
+        <div class="fml-card"><div class="fml">α = α′</div><div class="fml-label">ъгъл на падане = ъгъл на отражение</div></div>
+        <h3 style="margin-top:14px;">Видове огледала</h3>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Огледало</th><th>Образ</th></tr>
+            <tr><td>Плоско</td><td>Виртуален, изправен, еднакъв по размер</td></tr>
+            <tr><td>Вдлъбнато (вогнато)</td><td>Реален или виртуален, зависи от разстоянието</td></tr>
+            <tr><td>Изпъкнало (конвексно)</td><td>Виртуален, намален, изправен (огледало за кола)</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>Пречупване на светлината</h3>
+        <div class="box box-amber">
+          Светлината <strong>сменя посоката</strong> си когато преминава от една среда в друга (напр. въздух → вода).
+          Ако влиза в по-плътна среда — се огъва <strong>към нормалата</strong>.
+        </div>
+        <div class="ex">
+          Затова лъжицата изглежда счупена във вода.<br>
+          Затова рибата в аквариума изглежда по-близо.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔍 Лещи</h2>
+    <div class="g2">
+      <div style="background:#f0fdf4;border:2px solid #86efac;border-radius:10px;padding:18px;">
+        <h3 style="color:var(--green);">Събирателна (изпъкнала) леща</h3>
+        <p style="font-size:.9em;margin-bottom:10px;">По-дебела в средата. Събира успоредните лъчи в <strong>фокуса F</strong>.</p>
+        <ul class="rl" style="font-size:.9em;">
+          <li>Обект зад 2F → реален, намален образ</li>
+          <li>Обект между F и 2F → реален, увеличен</li>
+          <li>Обект пред F → виртуален, увеличен (лупа!)</li>
+        </ul>
+        <div class="ex" style="background:white;margin-top:8px;">
+          Приложения: лупа, очила за далечина, обективи на фотоапарати
+        </div>
+      </div>
+      <div style="background:#fef2f2;border:2px solid #fca5a5;border-radius:10px;padding:18px;">
+        <h3 style="color:var(--red);">Разсейваща (вдлъбната) леща</h3>
+        <p style="font-size:.9em;margin-bottom:10px;">По-тънка в средата. <strong>Разсейва</strong> успоредните лъчи.</p>
+        <ul class="rl" style="font-size:.9em;">
+          <li>Винаги дава виртуален, намален, изправен образ</li>
+          <li>Образът е между лещата и фокуса</li>
+        </ul>
+        <div class="ex" style="background:white;margin-top:8px;">
+          Приложения: очила за близост (миопия), широкоъгълни обективи
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🌈 Спектърът на светлината</h2>
+    <div class="box box-blue">
+      Бялата светлина е смес от всички цветове. Призмата я <strong>разлага</strong> на спектър.
+    </div>
+    <div style="background:linear-gradient(90deg,#dc2626,#ea580c,#ca8a04,#16a34a,#2563eb,#4f46e5,#7c3aed);border-radius:8px;height:32px;margin:14px 0;"></div>
+    <div style="display:flex;justify-content:space-between;font-size:.85em;color:var(--muted);margin-bottom:14px;">
+      <span>Червен (най-дълга λ)</span><span>Виолетов (най-къса λ)</span>
+    </div>
+    <div class="box box-amber">
+      <strong>Запомни реда:</strong> Червен · Оранжев · Жълт · Зелен · Син · Индиго · Виолетов
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Светлина</h2>
+    <div id="sv-quiz"></div>
+    <button class="btn btn-pri" onclick="initSvQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══ ЗВУК ══ -->
+<section id="zvuk" class="section">
+  <div class="card">
+    <h2>🔊 Механични трептения</h2>
+    <div class="fml-grid">
+      <div class="fml-card"><div class="fml">T = 1 / ν</div><div class="fml-label">Период [s] = 1 / Честота [Hz]</div></div>
+      <div class="fml-card"><div class="fml">ν = 1 / T</div><div class="fml-label">Честота [Hz] = 1 / Период [s]</div></div>
+      <div class="fml-card"><div class="fml">v = λ · f</div><div class="fml-label">Скорост = дължина на вълната × честота</div></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:14px;">
+      <table>
+        <tr><th>Величина</th><th>Означение</th><th>Единица</th><th>Описание</th></tr>
+        <tr><td>Амплитуда</td><td>A</td><td>m</td><td>Максималното отместване от равновесното положение</td></tr>
+        <tr><td>Период</td><td>T</td><td>s (секунди)</td><td>Времето за едно пълно трептение</td></tr>
+        <tr><td>Честота</td><td>ν (или f)</td><td>Hz (херц)</td><td>Брой трептения за 1 секунда</td></tr>
+        <tr><td>Дължина на вълната</td><td>λ</td><td>m</td><td>Разстоянието между два съседни гребена</td></tr>
+      </table>
+    </div>
+    <div class="g2" style="margin-top:14px;">
+      <div class="ex">
+        <strong>Пример 1:</strong> T = 0.2 s → ν = ?<br>
+        ν = 1/T = 1/0.2 = <strong>5 Hz</strong>
+      </div>
+      <div class="ex">
+        <strong>Пример 2:</strong> λ = 2 m, f = 170 Hz → v = ?<br>
+        v = λ·f = 2·170 = <strong>340 m/s</strong> (скорост на звука в ок.)
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>👂 Характеристики на звука</h2>
+    <div class="g2">
+      <div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Характеристика</th><th>Зависи от</th></tr>
+            <tr><td>Височина (висок/нисък тон)</td><td>Честотата ν</td></tr>
+            <tr><td>Сила (силен/тих)</td><td>Амплитудата A</td></tr>
+            <tr><td>Тембър (качество)</td><td>Формата на вълната</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="box box-blue">
+          <strong>Диапазон на човешкото ухо:</strong><br>
+          20 Hz — 20 000 Hz<br><br>
+          Под 20 Hz: инфразвук (не се чува)<br>
+          Над 20 000 Hz: ултразвук (не се чува)
+        </div>
+        <div class="box box-green">
+          Звукът <strong>не се разпространява</strong> в космоса (вакуум) — няма частици!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Звук и вълни</h2>
+    <div id="zv-quiz"></div>
+    <button class="btn btn-pri" onclick="initZvQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══ АТОМ ══ -->
+<section id="atom" class="section">
+  <div class="card">
+    <h2>⚛️ Строеж на атома</h2>
+    <div class="g2">
+      <div>
+        <div class="box box-blue">
+          Атомът се състои от <strong>ядро</strong> (в центъра) и <strong>електрони</strong> (обикалят ядрото в черупки).
+        </div>
+        <div class="tbl-wrap" style="margin-top:12px;">
+          <table>
+            <tr><th>Частица</th><th>Заряд</th><th>Маса</th><th>Местоположение</th></tr>
+            <tr><td><strong>Протон (p)</strong></td><td style="color:var(--red);">+1</td><td>1 а.е.м.</td><td>Ядро</td></tr>
+            <tr><td><strong>Неутрон (n)</strong></td><td>0 (неутрален)</td><td>1 а.е.м.</td><td>Ядро</td></tr>
+            <tr><td><strong>Електрон (e⁻)</strong></td><td style="color:var(--blue);">−1</td><td>≈ 0</td><td>Електронни черупки</td></tr>
+          </table>
+        </div>
+        <div class="box box-amber" style="margin-top:12px;">
+          <strong>Атомен номер Z</strong> = брой на протоните<br>
+          <strong>Масово число A</strong> = протони + неутрони
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <svg class="atom-svg" width="200" height="200" viewBox="0 0 200 200">
+          <!-- Nucleus -->
+          <circle cx="100" cy="100" r="20" fill="#4f46e5" opacity=".9"/>
+          <text x="100" y="105" text-anchor="middle" font-size="11" fill="white" font-weight="bold">p⁺ n⁰</text>
+          <!-- Electron orbits -->
+          <ellipse cx="100" cy="100" rx="70" ry="30" fill="none" stroke="#a5b4fc" stroke-width="1.5"/>
+          <ellipse cx="100" cy="100" rx="30" ry="70" fill="none" stroke="#a5b4fc" stroke-width="1.5"/>
+          <ellipse cx="100" cy="100" rx="70" ry="70" fill="none" stroke="#c7d2fe" stroke-width="1"/>
+          <!-- Electrons -->
+          <circle cx="170" cy="100" r="7" fill="#7c3aed"/>
+          <text x="170" y="104" text-anchor="middle" font-size="9" fill="white">e⁻</text>
+          <circle cx="100" cy="30" r="7" fill="#7c3aed"/>
+          <text x="100" y="34" text-anchor="middle" font-size="9" fill="white">e⁻</text>
+          <circle cx="30" cy="100" r="7" fill="#7c3aed"/>
+          <text x="30" y="104" text-anchor="middle" font-size="9" fill="white">e⁻</text>
+        </svg>
+        <p style="font-size:.82em;color:var(--muted);">Схема на атома (не в мащаб)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>☢️ Радиоактивност</h2>
+    <div class="box box-red">
+      <strong>Радиоактивността</strong> е самопроизволно разпадане на ядра на нестабилни атоми с отделяне на лъчение.
+    </div>
+    <div class="tbl-wrap" style="margin-top:14px;">
+      <table>
+        <tr><th>Вид лъчение</th><th>Частица / лъч</th><th>Проникване</th><th>Заряд</th></tr>
+        <tr><td><strong style="color:#dc2626;">α-лъчи (алфа)</strong></td><td>Хелиево ядро (2p + 2n)</td><td>Спира от лист хартия</td><td>+2</td></tr>
+        <tr><td><strong style="color:#d97706;">β-лъчи (бета)</strong></td><td>Електрон с висока скорост</td><td>Спира от алуминий</td><td>−1</td></tr>
+        <tr><td><strong style="color:#7c3aed;">γ-лъчи (гама)</strong></td><td>Електромагнитно лъчение</td><td>Минава само оловото/бетон</td><td>0</td></tr>
+      </table>
+    </div>
+    <div class="box box-amber" style="margin-top:12px;">
+      <strong>Период на полуразпад (T½)</strong> — времето, за което се разпада половината от радиоактивното вещество. Характерен за всеки изотоп.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Атом и радиоактивност</h2>
+    <div id="at-quiz"></div>
+    <button class="btn btn-pri" onclick="initAtQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══ АСТРОНОМИЯ ══ -->
+<section id="astro" class="section">
+  <div class="card">
+    <h2>🌍 Слънчева система</h2>
+    <div class="box box-blue">
+      Слънчевата система се състои от <strong>Слънцето</strong> (в центъра) и 8 планети, техните спътници, астероиди и комети.
+    </div>
+
+    <h3>8-те планети по реда им от Слънцето:</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;">
+      <div style="background:#fef3c7;border:1.5px solid #fbbf24;border-radius:8px;padding:8px 12px;text-align:center;min-width:90px;">
+        <div style="font-size:1.5em;">☿</div><div style="font-size:.85em;font-weight:700;">Меркурий</div><div style="font-size:.72em;color:var(--muted);">най-близо</div>
+      </div>
+      <div style="background:#fff7ed;border:1.5px solid #fb923c;border-radius:8px;padding:8px 12px;text-align:center;min-width:90px;">
+        <div style="font-size:1.5em;">♀</div><div style="font-size:.85em;font-weight:700;">Венера</div><div style="font-size:.72em;color:var(--muted);">най-горещо</div>
+      </div>
+      <div style="background:#eff6ff;border:1.5px solid #60a5fa;border-radius:8px;padding:8px 12px;text-align:center;min-width:90px;">
+        <div style="font-size:1.5em;">🌍</div><div style="font-size:.85em;font-weight:700;">Земята</div><div style="font-size:.72em;color:var(--muted);">живот</div>
+      </div>
+      <div style="background:#fef2f2;border:1.5px solid #f87171;border-radius:8px;padding:8px 12px;text-align:center;min-width:90px;">
+        <div style="font-size:1.5em;">♂</div><div style="font-size:.85em;font-weight:700;">Марс</div><div style="font-size:.72em;color:var(--muted);">червена</div>
+      </div>
+      <div style="background:#fefce8;border:1.5px solid #facc15;border-radius:8px;padding:8px 12px;text-align:center;min-width:90px;">
+        <div style="font-size:1.5em;">♃</div><div style="font-size:.85em;font-weight:700;">Юпитер</div><div style="font-size:.72em;color:var(--muted);">най-голяма</div>
+      </div>
+      <div style="background:#faf5ff;border:1.5px solid #c084fc;border-radius:8px;padding:8px 12px;text-align:center;min-width:90px;">
+        <div style="font-size:1.5em;">♄</div><div style="font-size:.85em;font-weight:700;">Сатурн</div><div style="font-size:.72em;color:var(--muted);">пръстени</div>
+      </div>
+      <div style="background:#ecfeff;border:1.5px solid #22d3ee;border-radius:8px;padding:8px 12px;text-align:center;min-width:90px;">
+        <div style="font-size:1.5em;">⛢</div><div style="font-size:.85em;font-weight:700;">Уран</div><div style="font-size:.72em;color:var(--muted);">„легнала"</div>
+      </div>
+      <div style="background:#eff6ff;border:1.5px solid #818cf8;border-radius:8px;padding:8px 12px;text-align:center;min-width:90px;">
+        <div style="font-size:1.5em;">♆</div><div style="font-size:.85em;font-weight:700;">Нептун</div><div style="font-size:.72em;color:var(--muted);">най-далеч</div>
+      </div>
+    </div>
+
+    <div class="box box-amber">
+      <strong>Запомни реда:</strong> Мощен · Везувий · Зарежда · Мрачни · Юнаци · С · Усилени · Набези<br>
+      (Меркурий · Венера · Земя · Марс · Юпитер · Сатурн · Уран · Нептун)
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🌞 Слънцето и звездите</h2>
+    <div class="g2">
+      <div>
+        <div class="tbl-wrap">
+          <table>
+            <tr><th>Движение на Земята</th><th>Период</th><th>Причинява</th></tr>
+            <tr><td>Въртене около оста (ротация)</td><td>24 часа</td><td>Ден и нощ</td></tr>
+            <tr><td>Обикаляне около Слънцето (революция)</td><td>365.25 дни</td><td>Годишните времена</td></tr>
+          </table>
+        </div>
+        <div class="box box-blue" style="margin-top:12px;">
+          <strong>Луната</strong> е естественият спътник на Земята. Обикаля около Земята за ~27 дни. Лунните фази са свързани с нейното положение спрямо Слънцето и Земята.
+        </div>
+      </div>
+      <div>
+        <h3>Слойове на Слънцето:</h3>
+        <ol class="rl" style="font-size:.9em;">
+          <li><strong>Ядро</strong> — най-горещо (~15 млн °C), ядрени реакции</li>
+          <li><strong>Фотосфера</strong> — видимата повърхност (~5500 °C)</li>
+          <li><strong>Хромосфера</strong> — над фотосферата</li>
+          <li><strong>Корона</strong> — външна атмосфера (видима при слънчево затъмнение)</li>
+        </ol>
+        <div class="box box-green" style="margin-top:10px;">
+          Слънцето е <strong>звезда</strong> от среден клас — огромна топка от водород и хелий.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🌌 Галактики и Вселената</h2>
+    <div class="g2">
+      <div class="ex">
+        <strong>Млечен път</strong> — нашата галактика. Спирална галактика с ~200 млрд звезди. Слънчевата система е на 26 000 светлинни години от центъра.
+      </div>
+      <div class="ex">
+        <strong>Видове галактики:</strong> спирални, елиптични, неправилни. Галактиките са групирани в купове и суперкупове.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Упражнение: Астрономия</h2>
+    <div id="ast-quiz"></div>
+    <button class="btn btn-pri" onclick="initAstQuiz()" style="margin-top:10px;">🔀 Нови въпроси</button>
+  </div>
+</section>
+
+<!-- ══ ТЕСТ ══ -->
+<section id="test" class="section">
+  <div class="card">
+    <h2>🧪 Мини-тест — Физика и астрономия</h2>
+    <p style="color:var(--muted);margin-bottom:18px;font-size:.93em;">12 въпроса от всички теми. Отговори и виж резултата.</p>
+    <div id="test-body"></div>
+    <div style="text-align:center;margin-top:18px;">
+      <button class="btn btn-pri" onclick="startTest()" id="test-start-btn">▶ Започни теста</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ── NAV ─── */
+function nav(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(el){document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));el.classList.add('active');}
+  window.scrollTo(0,0);
+  if(id==='tok'    &&!document.querySelector('#tok-quiz .q-wrap'))initTokQuiz();
+  if(id==='svetlina'&&!document.querySelector('#sv-quiz  .q-wrap'))initSvQuiz();
+  if(id==='zvuk'   &&!document.querySelector('#zv-quiz  .q-wrap'))initZvQuiz();
+  if(id==='atom'   &&!document.querySelector('#at-quiz  .q-wrap'))initAtQuiz();
+  if(id==='astro'  &&!document.querySelector('#ast-quiz .q-wrap'))initAstQuiz();
+}
+function highlightNav(id){
+  const m={home:0,tok:1,svetlina:2,zvuk:3,atom:4,astro:5,test:6};
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  if(m[id]!==undefined)document.querySelectorAll('nav a')[m[id]].classList.add('active');
+}
+
+/* ── QUIZ ENGINE ─── */
+function buildQuiz(cid,questions){
+  const c=document.getElementById(cid);c.innerHTML='';
+  questions.forEach((q,qi)=>{
+    const d=document.createElement('div');d.className='q-wrap';
+    d.innerHTML=`<div class="q-text">${qi+1}. ${q.q}</div>`+
+      (q.s?`<div class="q-sent">${q.s}</div>`:'')+
+      `<div class="opts">${q.opts.map((o,oi)=>`<button class="opt" onclick="pick(this,${oi},${q.ans},'${esc(q.exp)}','${cid}',${qi})">${o}</button>`).join('')}</div>`+
+      `<div class="fb" id="fb-${cid}-${qi}"></div>`;
+    c.appendChild(d);
+  });
+}
+function esc(s){return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;');}
+function pick(btn,oi,ans,exp,cid,qi){
+  const w=btn.closest('.q-wrap');
+  if(w.querySelector('.opt:disabled'))return;
+  w.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const fb=document.getElementById(`fb-${cid}-${qi}`);
+  if(oi===ans){btn.classList.add('correct');fb.textContent='✅ Браво! '+exp;fb.className='fb show fb-ok';}
+  else{btn.classList.add('wrong');w.querySelectorAll('.opt')[ans].classList.add('correct');fb.textContent='❌ Грешка. '+exp;fb.className='fb show fb-err';}
+}
+function shuffle(arr){return[...arr].sort(()=>Math.random()-.5);}
+
+/* ── ЕЛЕКТРИЧЕН ТОК ─── */
+const tokData=[
+  {q:'U = 12 V, R = 4 Ω → I = ?',opts:['2 A','3 A','4 A','8 A'],ans:1,exp:'I = U/R = 12/4 = 3 A.'},
+  {q:'U = 220 V, I = 2 A → P = ?',opts:['110 W','222 W','440 W','880 W'],ans:2,exp:'P = U·I = 220·2 = 440 W.'},
+  {q:'I = 2 A, R = 5 Ω, t = 3 s → Q = ?',opts:['10 J','30 J','60 J','120 J'],ans:2,exp:'Q = I²·R·t = 4·5·3 = 60 J.'},
+  {q:'R₁ = 10 Ω, R₂ = 15 Ω последователно → R = ?',opts:['5 Ω','10 Ω','15 Ω','25 Ω'],ans:3,exp:'При последователна връзка: R = R₁ + R₂ = 25 Ω.'},
+  {q:'R₁ = 6 Ω, R₂ = 12 Ω паралелно → R = ?',opts:['18 Ω','6 Ω','4 Ω','2 Ω'],ans:2,exp:'1/R = 1/6 + 1/12 = 3/12 = 1/4 → R = 4 Ω.'},
+  {q:'При последователна верига токът е:',opts:['Различен в различните клонове','Еднакъв навсякъде','По-голям в края','Зависи от R'],ans:1,exp:'При последователна верига I₁ = I₂ = I — токът е еднакъв.'},
+  {q:'При паралелна верига напрежението е:',opts:['Различно за всеки потребител','Нула','Еднакво за всеки потребител','Зависи от I'],ans:2,exp:'При паралелна верига U₁ = U₂ = U — напрежението е еднакво.'},
+  {q:'Единицата за електрическо съпротивление е:',opts:['Ампер (A)','Волт (V)','Ом (Ω)','Ват (W)'],ans:2,exp:'Съпротивлението се измерва в Ом (Ω) — в чест на Георг Ом.'}
+];
+function initTokQuiz(){buildQuiz('tok-quiz',shuffle(tokData).slice(0,5));}
+
+/* ── СВЕТЛИНА ─── */
+const svData=[
+  {q:'Законът на отражението гласи:',opts:['Ъгъл на пречупване = ъгъл на падане','Ъгъл на отражение = ъгъл на падане','Светлината се пречупва при огледало','Образът е реален'],ans:1,exp:'Ъгълът на отражение е РАВЕН на ъгъла на падане (измерени от нормалата).'},
+  {q:'Събирателната (изпъкнала) леща:',opts:['Разсейва лъчите','Събира успоредните лъчи в фокус','Не пречупва светлината','Дава само виртуален образ'],ans:1,exp:'Изпъкналата (събирателна) леща е по-дебела в средата и събира лъчите.'},
+  {q:'Плоското огледало дава образ, който е:',opts:['Реален и увеличен','Реален и намален','Виртуален и еднакъв по размер','Реален и еднакъв'],ans:2,exp:'Плоското огледало дава виртуален, изправен образ с еднакъв размер.'},
+  {q:'Кой цвят от спектъра има най-дълга дължина на вълната?',opts:['Виолетов','Зелен','Жълт','Червен'],ans:3,exp:'Червеният цвят има най-дълга дължина на вълната; виолетовият — най-кратка.'},
+  {q:'Светлината сменя посока при преминаване от въздух към вода. Това се казва:',opts:['Отражение','Дифракция','Пречупване','Поляризация'],ans:2,exp:'Промяната на посоката при смяна на средата се казва пречупване (рефракция).'},
+  {q:'Разсейващата (вдлъбната) леща дава образ, който е:',opts:['Реален и увеличен','Реален и намален','Виртуален и намален','Виртуален и увеличен'],ans:2,exp:'Разсейващата леща винаги дава виртуален, намален и изправен образ.'},
+];
+function initSvQuiz(){buildQuiz('sv-quiz',shuffle(svData).slice(0,5));}
+
+/* ── ЗВУК ─── */
+const zvData=[
+  {q:'T = 0.5 s → ν = ?',opts:['0.5 Hz','1 Hz','2 Hz','5 Hz'],ans:2,exp:'ν = 1/T = 1/0.5 = 2 Hz.'},
+  {q:'λ = 2 m, f = 170 Hz → v = ?',opts:['85 m/s','168 m/s','172 m/s','340 m/s'],ans:3,exp:'v = λ·f = 2·170 = 340 m/s (скорост на звука в ок.въздух).'},
+  {q:'Честотата се измерва в:',opts:['метри (m)','секунди (s)','херц (Hz)','метри/секунда (m/s)'],ans:2,exp:'Честотата ν се измерва в херц (Hz = 1/s).'},
+  {q:'Диапазонът на човешкото ухо е приблизително:',opts:['0 – 100 Hz','20 – 20 000 Hz','100 – 1000 Hz','1 Hz – 1 MHz'],ans:1,exp:'Човешкото ухо чува от ~20 Hz до ~20 000 Hz. Под 20 Hz е инфразвук, над — ултразвук.'},
+  {q:'По-силният звук има по-голяма:',opts:['Честота','Дължина на вълната','Амплитуда','Период'],ans:2,exp:'Силата (интензитетът) на звука зависи от амплитудата на трептенията.'},
+  {q:'Звукът НЕ се разпространява в:',opts:['Метали','Вода','Вакуум (космос)','Въздух'],ans:2,exp:'Звукът е механична вълна — нужни са частици. Вакуумът няма частици, затова звукът не се разпространява.'}
+];
+function initZvQuiz(){buildQuiz('zv-quiz',shuffle(zvData).slice(0,5));}
+
+/* ── АТОМ ─── */
+const atData=[
+  {q:'Протоните се намират в:',opts:['Електронните черупки','Ядрото','Извън атома','Навсякъде'],ans:1,exp:'Протоните (и неутроните) са в ядрото на атома.'},
+  {q:'Зарядът на протона е:',opts:['Отрицателен','Неутрален','Положителен','Нулев'],ans:2,exp:'Протонът има положителен заряд +1.'},
+  {q:'Зарядът на електрона е:',opts:['Положителен','Неутрален','Отрицателен','Нулев'],ans:2,exp:'Електронът има отрицателен заряд −1.'},
+  {q:'Кое лъчение се спира от лист хартия?',opts:['Гама (γ)','Бета (β)','Алфа (α)','Рентгенови'],ans:2,exp:'Алфа-лъчите се спират от тънка хартия или кожата. Те са най-масивни, но с най-малко проникване.'},
+  {q:'Атомният номер Z показва броя на:',opts:['Неутроните','Протоните','Електронните черупки','Нуклоните'],ans:1,exp:'Атомният номер Z = брой на протоните = брой на електроните (при неутрален атом).'},
+  {q:'Масовото число A =',opts:['Брой протони','Брой неутрони','Протони + неутрони','Протони + електрони'],ans:2,exp:'Масово число A = протони + неутрони (нуклони). Електроните имат пренебрежима маса.'},
+  {q:'β-лъчите представляват:',opts:['Хелиеви ядра','Бързи електрони','Електромагнитни вълни','Фотони'],ans:1,exp:'Бета-частиците са електрони, изпуснати от ядрото при β-разпад.'}
+];
+function initAtQuiz(){buildQuiz('at-quiz',shuffle(atData).slice(0,5));}
+
+/* ── АСТРОНОМИЯ ─── */
+const astData=[
+  {q:'Колко планети има в Слънчевата система?',opts:['7','8','9','10'],ans:1,exp:'От 2006 г. официално има 8 планети (Плутон вече е джудже планета).'},
+  {q:'Коя планета е най-близо до Слънцето?',opts:['Венера','Земята','Марс','Меркурий'],ans:3,exp:'Меркурий е най-близо до Слънцето. Въпреки това Венера е по-горещата.'},
+  {q:'Земята завършва едно въртене около оста си за:',opts:['1 час','12 часа','24 часа','365 дни'],ans:2,exp:'Земята се върти около оста си за ~24 часа — това причинява деня и нощта.'},
+  {q:'Земята обикаля Слънцето за:',opts:['24 часа','30 дни','365 дни','100 години'],ans:2,exp:'Революцията на Земята около Слънцето е ~365.25 дни — тя причинява годишните сезони.'},
+  {q:'Коя е най-голямата планета в Слънчевата система?',opts:['Земята','Сатурн','Юпитер','Уран'],ans:2,exp:'Юпитер е най-голямата планета — обемът му е ~1300 пъти по-голям от Земята.'},
+  {q:'Как се казва нашата галактика?',opts:['Андромеда','Млечен път','Слънчева система','Магеланов облак'],ans:1,exp:'Нашата галактика се казва Млечен път (Milky Way). Тя е спирална галактика.'},
+  {q:'Луната е:',opts:['Планета','Звезда','Естествен спътник на Земята','Астероид'],ans:2,exp:'Луната е единственият естествен спътник на Земята. Обикаля я за ~27 дни.'}
+];
+function initAstQuiz(){buildQuiz('ast-quiz',shuffle(astData).slice(0,5));}
+
+/* ── ТЕСТ ─── */
+const testPool=[
+  {q:'I = U/R — ако U = 9 V и R = 3 Ω, токът е:',opts:['3 A','6 A','12 A','27 A'],ans:0,exp:'I = 9/3 = 3 A.'},
+  {q:'P = U · I — ако U = 220 V и I = 0.5 A, мощността е:',opts:['44 W','110 W','220 W','440 W'],ans:1,exp:'P = 220·0.5 = 110 W.'},
+  {q:'R₁ = 4 Ω, R₂ = 4 Ω паралелно → R = ?',opts:['8 Ω','4 Ω','2 Ω','1 Ω'],ans:2,exp:'1/R = 1/4+1/4 = 2/4 = 1/2 → R = 2 Ω.'},
+  {q:'Ъгълът на отражение е:',opts:['По-голям от ъгъла на падане','По-малък','Равен на ъгъла на падане','Нула'],ans:2,exp:'Закон на отражението: ъгъл на падане = ъгъл на отражение.'},
+  {q:'Кой цвят има най-дълга вълна?',opts:['Виолетов','Зелен','Жълт','Червен'],ans:3,exp:'Червеният цвят има най-дълга дължина на вълната.'},
+  {q:'T = 0.25 s → ν = ?',opts:['0.25 Hz','2 Hz','4 Hz','8 Hz'],ans:2,exp:'ν = 1/T = 1/0.25 = 4 Hz.'},
+  {q:'Звукът не се разпространява в:',opts:['Метал','Вода','Въздух','Вакуум'],ans:3,exp:'Звукът е механична вълна и не се разпространява в безвъздушно пространство.'},
+  {q:'Протонът е в:',opts:['Електронната черупка','Ядрото','Извън атома','Навсякъде'],ans:1,exp:'Протоните и неутроните са в ядрото на атома.'},
+  {q:'Алфа-лъчите се спират от:',opts:['Бетон','Олово','Алуминий','Хартия'],ans:3,exp:'Алфа-частиците се спират от тънка хартия или кожата — те са тежки, но слабо проникващи.'},
+  {q:'Коя е най-голямата планета?',opts:['Земята','Сатурн','Юпитер','Нептун'],ans:2,exp:'Юпитер е най-голямата планета в Слънчевата система.'},
+  {q:'Земята се върти около оста си за:',opts:['1 час','12 часа','24 часа','365 дни'],ans:2,exp:'Едно въртене на Земята около оста й = 24 часа = 1 ден.'},
+  {q:'Разсейващата леща винаги дава образ, който е:',opts:['Реален и увеличен','Виртуален и намален','Реален и намален','Виртуален и увеличен'],ans:1,exp:'Разсейващата (вдлъбната) леща дава виртуален, намален и изправен образ.'}
+];
+
+let tScore=0,tDone=0,tTotal=0;
+function startTest(){
+  document.getElementById('test-start-btn').style.display='none';
+  tScore=0;tDone=0;
+  const qs=shuffle(testPool).slice(0,12);tTotal=qs.length;
+  const body=document.getElementById('test-body');
+  body.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:.88em;color:var(--muted);margin-bottom:4px;"><span>Прогрес</span><span id="t-prog-txt">0 / ${tTotal}</span></div><div class="prog-bar"><div class="prog-fill" id="t-prog" style="width:0%"></div></div>`;
+  qs.forEach((q,qi)=>{
+    const d=document.createElement('div');d.className='q-wrap';
+    d.innerHTML=`<div class="q-text">${qi+1}. ${q.q}</div><div class="opts">${q.opts.map((o,oi)=>`<button class="opt" onclick="testPick(this,${oi},${q.ans},'${esc(q.exp)}',${qi},${tTotal})">${o}</button>`).join('')}</div><div class="fb" id="t-fb-${qi}"></div>`;
+    body.appendChild(d);
+  });
+}
+function testPick(btn,oi,ans,exp,qi,total){
+  const w=btn.closest('.q-wrap');if(w.querySelector('.opt:disabled'))return;
+  w.querySelectorAll('.opt').forEach(b=>b.disabled=true);tDone++;
+  const fb=document.getElementById(`t-fb-${qi}`);
+  if(oi===ans){tScore++;btn.classList.add('correct');fb.textContent='✅ '+exp;fb.className='fb show fb-ok';}
+  else{btn.classList.add('wrong');w.querySelectorAll('.opt')[ans].classList.add('correct');fb.textContent='❌ '+exp;fb.className='fb show fb-err';}
+  document.getElementById('t-prog-txt').textContent=`${tDone} / ${total}`;
+  document.getElementById('t-prog').style.width=`${(tDone/total)*100}%`;
+  if(tDone===total)setTimeout(()=>showScore(total),400);
+}
+function showScore(total){
+  const body=document.getElementById('test-body');
+  const pct=Math.round(tScore/total*100);
+  let ico,msg;
+  if(pct>=90){ico='🏆';msg='Отличен физик! Напълно готов!';}
+  else if(pct>=70){ico='😊';msg='Добре! Повтори 1-2 теми.';}
+  else if(pct>=50){ico='💪';msg='Не се отказвай! Прегледай грешните теми.';}
+  else{ico='📚';msg='Върни се към теорията — ще стане!';}
+  const sd=document.createElement('div');sd.className='score-box';
+  sd.innerHTML=`<div style="font-size:2.5em;">${ico}</div><div class="score-num">${tScore} / ${total}</div><div style="font-size:1.15em;margin:6px 0;">${pct}%</div><div style="opacity:.9;">${msg}</div><button class="btn btn-whi" style="margin-top:18px;" onclick="document.getElementById('test-body').innerHTML='';document.getElementById('test-start-btn').style.display='inline-block';">🔄 Опитай отново</button>`;
+  body.appendChild(sd);
+}
+</script>
+</body>
+</html>
